@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bank Sumut Treasury Division — Integrated treasury solutions, liquidity management, foreign exchange, money market, and fixed income investment for Indonesia's economic growth.">
+  <meta name="keywords" content="Bank Sumut, Treasury, Liquidity Management, Foreign Exchange, Money Market, Fixed Income, Government Securities, Indonesia">
+  <meta name="theme-color" content="#003B7A">
+  <title>Bank Sumut Treasury — Treasury Excellence Driving Sustainable Growth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --primary: #003B7A;
+      --primary-light: #004a99;
+      --secondary: #005BAC;
+      --accent-green: #00A86B;
+      --accent-gold: #C9A227;
+      --light-gray: #F7F9FC;
+      --dark-text: #1A1A1A;
+      --white: #FFFFFF;
+      --border: rgba(0, 59, 122, 0.08);
+      --shadow-sm: 0 2px 8px rgba(0, 35, 70, 0.06);
+      --shadow-md: 0 8px 32px rgba(0, 35, 70, 0.08);
+      --shadow-lg: 0 16px 48px rgba(0, 35, 70, 0.1);
+      --radius: 12px;
+      --radius-lg: 20px;
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--dark-text);
+      background: var(--white);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--primary);
+    }
+    .num { font-family: 'IBM Plex Sans', monospace; font-weight: 600; }
+
+    /* Navigation */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      transition: var(--transition);
+    }
+    .nav.scrolled { box-shadow: var(--shadow-md); }
+    .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .nav-logo-icon {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav-logo-icon svg { width: 24px; height: 24px; }
+    .nav-logo-text { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 1.05rem; color: var(--primary); line-height: 1.2; }
+    .nav-logo-text span { display: block; font-size: 0.65rem; font-weight: 500; color: var(--accent-green); letter-spacing: 0.08em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 4px; list-style: none; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--dark-text);
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 8px;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--primary); background: rgba(0, 59, 122, 0.05); }
+    .nav-cta {
+      background: var(--primary) !important;
+      color: var(--white) !important;
+      padding: 10px 22px !important;
+      border-radius: var(--radius) !important;
+      font-weight: 600 !important;
+    }
+    .nav-cta:hover { background: var(--primary-light) !important; color: var(--white) !important; }
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 8px;
+      background: none;
+      border: none;
+    }
+    .nav-toggle span {
+      width: 24px;
+      height: 2px;
+      background: var(--primary);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 72px;
+      background: linear-gradient(135deg, #f0f4fa 0%, #e8f0f8 30%, #f7f9fc 60%, #eef5f0 100%);
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .hero-bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image: 
+        linear-gradient(rgba(0, 59, 122, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 59, 122, 0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-bg-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.12;
+      animation: orbFloat 20s ease-in-out infinite;
+    }
+    .hero-bg-orb:nth-child(2) { width: 600px; height: 600px; background: var(--primary); top: -200px; right: -100px; }
+    .hero-bg-orb:nth-child(3) { width: 400px; height: 400px; background: var(--accent-green); bottom: -100px; left: -100px; animation-delay: -10s; }
+    .hero-bg-orb:nth-child(4) { width: 300px; height: 300px; background: var(--accent-gold); top: 40%; left: 50%; animation-delay: -5s; }
+    @keyframes orbFloat {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      25% { transform: translate(30px, -30px) scale(1.05); }
+      50% { transform: translate(-15px, 20px) scale(0.95); }
+      75% { transform: translate(-25px, -15px) scale(1.02); }
+    }
+    .hero-content {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 80px 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 168, 107, 0.1);
+      border: 1px solid rgba(0, 168, 107, 0.2);
+      color: var(--accent-green);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 16px;
+      border-radius: 100px;
+      margin-bottom: 24px;
+      letter-spacing: 0.04em;
+    }
+    .hero-badge-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--accent-green);
+      border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.3); }
+    }
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 20px;
+      letter-spacing: -0.02em;
+    }
+    .hero h1 span { color: var(--accent-green); }
+    .hero-subtitle {
+      font-size: 1.1rem;
+      color: #555;
+      line-height: 1.7;
+      margin-bottom: 36px;
+      max-width: 540px;
+    }
+    .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: var(--radius);
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--white);
+      box-shadow: 0 4px 20px rgba(0, 59, 122, 0.3);
+    }
+    .btn-primary:hover { background: var(--primary-light); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0, 59, 122, 0.4); }
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+    }
+    .btn-outline:hover { background: var(--primary); color: var(--white); }
+    .btn-gold {
+      background: var(--accent-gold);
+      color: var(--white);
+    }
+    .btn-gold:hover { background: #b38f1e; transform: translateY(-2px); }
+
+    .hero-visual {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-dashboard {
+      width: 100%;
+      max-width: 560px;
+      aspect-ratio: 4/3;
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.8);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      padding: 24px;
+      position: relative;
+    }
+    .hero-chart-area {
+      width: 100%;
+      height: 60%;
+      background: linear-gradient(180deg, rgba(0,168,107,0.05) 0%, rgba(0,59,122,0.05) 100%);
+      border-radius: var(--radius);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-chart-line {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 100%;
+    }
+    .hero-chart-line svg { width: 100%; height: 100%; }
+    .hero-stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .hero-stat-mini {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 12px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .hero-stat-mini .num { font-size: 1.1rem; color: var(--primary); }
+    .hero-stat-mini .label { font-size: 0.7rem; color: #888; margin-top: 2px; }
+    .hero-float-card {
+      position: absolute;
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      box-shadow: var(--shadow-md);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--primary);
+      animation: floatCard 6s ease-in-out infinite;
+    }
+    .hero-float-card:nth-child(1) { top: 10%; right: -5%; animation-delay: 0s; }
+    .hero-float-card:nth-child(2) { bottom: 15%; left: -8%; animation-delay: -3s; background: rgba(0,168,107,0.1); color: var(--accent-green); }
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    /* Section Common */
+    section { padding: 100px 24px; }
+    .section-container { max-width: 1280px; margin: 0 auto; }
+    .section-header { text-align: center; margin-bottom: 60px; }
+    .section-label {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-green);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      color: var(--primary);
+      margin-bottom: 16px;
+    }
+    .section-desc {
+      font-size: 1.05rem;
+      color: #666;
+      max-width: 640px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    /* About Treasury */
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .about-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .about-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 0;
+      background: linear-gradient(180deg, var(--primary), var(--accent-green));
+      transition: height 0.4s ease;
+      border-radius: 0 0 4px 0;
+    }
+    .about-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: transparent; }
+    .about-card:hover::before { height: 100%; }
+    .about-card-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      font-size: 1.5rem;
+    }
+    .about-card-icon.blue { background: rgba(0, 59, 122, 0.08); }
+    .about-card-icon.green { background: rgba(0, 168, 107, 0.08); }
+    .about-card-icon.gold { background: rgba(201, 162, 39, 0.08); }
+    .about-card h3 { font-size: 1.05rem; margin-bottom: 8px; }
+    .about-card p { font-size: 0.9rem; color: #666; line-height: 1.6; }
+
+    /* Services */
+    .services { background: var(--light-gray); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
+    }
+    .service-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      border: 1px solid var(--border);
+      transition: var(--transition);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(0, 59, 122, 0.03), rgba(0, 168, 107, 0.03));
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+    .service-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: transparent; }
+    .service-card:hover::after { opacity: 1; }
+    .service-card-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, rgba(0, 59, 122, 0.08), rgba(0, 168, 107, 0.06));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+      transition: var(--transition);
+    }
+    .service-card:hover .service-card-icon { background: linear-gradient(135deg, var(--primary), var(--secondary)); }
+    .service-card:hover .service-card-icon svg { filter: brightness(0) invert(1); }
+    .service-card h3 { font-size: 1.05rem; margin-bottom: 8px; position: relative; z-index: 1; }
+    .service-card p { font-size: 0.9rem; color: #666; line-height: 1.6; position: relative; z-index: 1; }
+
+    /* KPI Dashboard */
+    .kpi { background: linear-gradient(135deg, var(--primary), #002855); color: var(--white); position: relative; overflow: hidden; }
+    .kpi .section-label { color: var(--accent-gold); }
+    .kpi .section-title { color: var(--white); }
+    .kpi .section-desc { color: rgba(255,255,255,0.7); }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .kpi-card {
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      text-align: center;
+      transition: var(--transition);
+    }
+    .kpi-card:hover { background: rgba(255,255,255,0.1); transform: translateY(-4px); }
+    .kpi-card .num {
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--white);
+      display: block;
+      margin-bottom: 4px;
+    }
+    .kpi-card .num span { color: var(--accent-gold); }
+    .kpi-card .label { font-size: 0.85rem; color: rgba(255,255,255,0.7); }
+    .kpi-card .trend {
+      font-size: 0.75rem;
+      margin-top: 8px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .kpi-card .trend.up { color: var(--accent-green); }
+    .kpi-card .trend.down { color: #e74c3c; }
+
+    /* Market Insights */
+    .insights-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .insight-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: var(--transition);
+    }
+    .insight-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .insight-card-img {
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .insight-card-img.econ { background: linear-gradient(135deg, #e8f0f8, #d0e0f0); }
+    .insight-card-img.rate { background: linear-gradient(135deg, #e6f5ee, #c8ebd8); }
+    .insight-card-img.fx { background: linear-gradient(135deg, #fef9ee, #fdf0cc); }
+    .insight-card-img.bond { background: linear-gradient(135deg, #f0e8f8, #e0d0f0); }
+    .insight-card-img.liq { background: linear-gradient(135deg, #f8f0e8, #f0e0d0); }
+    .insight-card-img.inf { background: linear-gradient(135deg, #e8f0f0, #d0e8e8); }
+    .insight-card-body { padding: 20px 24px; }
+    .insight-card-meta { display: flex; gap: 12px; font-size: 0.75rem; color: #888; margin-bottom: 8px; }
+    .insight-card-tag { color: var(--accent-green); font-weight: 600; }
+    .insight-card h4 { font-size: 1rem; margin-bottom: 8px; }
+    .insight-card p { font-size: 0.85rem; color: #666; line-height: 1.6; margin-bottom: 12px; }
+    .insight-link { font-size: 0.85rem; font-weight: 600; color: var(--primary); text-decoration: none; }
+    .insight-link:hover { color: var(--accent-green); }
+
+    /* Research */
+    .research { background: var(--light-gray); }
+    .research-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .research-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      border: 1px solid var(--border);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+    .research-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .research-card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius);
+      background: rgba(0, 59, 122, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+    .research-card h4 { font-size: 1rem; margin-bottom: 6px; }
+    .research-card p { font-size: 0.85rem; color: #666; margin-bottom: 16px; flex: 1; }
+    .research-card .btn { align-self: flex-start; padding: 10px 20px; font-size: 0.8rem; }
+
+    /* Why Choose */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .why-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 20px;
+      border-radius: var(--radius);
+      transition: var(--transition);
+    }
+    .why-item:hover { background: rgba(0, 168, 107, 0.03); }
+    .why-check {
+      width: 32px;
+      height: 32px;
+      min-width: 32px;
+      border-radius: 8px;
+      background: rgba(0, 168, 107, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+    .why-item h4 { font-size: 0.95rem; margin-bottom: 4px; }
+    .why-item p { font-size: 0.85rem; color: #666; }
+
+    /* Digital */
+    .digital-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .digital-mockup {
+      background: linear-gradient(135deg, #f0f4fa, #e8f0f8);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      position: relative;
+      box-shadow: var(--shadow-lg);
+    }
+    .digital-mockup-inner {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .digital-mockup-header { display: flex; gap: 6px; margin-bottom: 16px; }
+    .digital-mockup-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .digital-mockup-dot:nth-child(1) { background: #ff5f57; }
+    .digital-mockup-dot:nth-child(2) { background: #ffbd2e; }
+    .digital-mockup-dot:nth-child(3) { background: #28c840; }
+    .digital-mockup-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .digital-mockup-cell {
+      background: var(--light-gray);
+      border-radius: 6px;
+      padding: 12px;
+      text-align: center;
+      font-size: 0.7rem;
+      color: #888;
+    }
+    .digital-mockup-cell .num { font-size: 1rem; color: var(--primary); display: block; }
+    .digital-mockup-chart {
+      height: 120px;
+      background: linear-gradient(180deg, rgba(0,168,107,0.08), transparent);
+      border-radius: 6px;
+      margin-top: 12px;
+    }
+    .digital-features { display: flex; flex-direction: column; gap: 16px; }
+    .digital-feature {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px;
+      border-radius: var(--radius);
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    .digital-feature:hover { background: rgba(0, 59, 122, 0.03); }
+    .digital-feature-icon {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .digital-feature-icon.d1 { background: rgba(0, 59, 122, 0.08); }
+    .digital-feature-icon.d2 { background: rgba(0, 168, 107, 0.08); }
+    .digital-feature-icon.d3 { background: rgba(201, 162, 39, 0.08); }
+    .digital-feature-icon.d4 { background: rgba(0, 91, 172, 0.08); }
+    .digital-feature-icon.d5 { background: rgba(0, 168, 107, 0.08); }
+    .digital-feature-icon.d6 { background: rgba(201, 162, 39, 0.08); }
+    .digital-feature h4 { font-size: 0.9rem; margin-bottom: 2px; }
+    .digital-feature p { font-size: 0.8rem; color: #888; }
+
+    /* Statistics / Charts */
+    .stats { background: var(--primary); color: var(--white); position: relative; overflow: hidden; }
+    .stats::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .stats .section-label { color: var(--accent-gold); }
+    .stats .section-title { color: var(--white); }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .stats-card {
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+    }
+    .stats-card h4 { color: rgba(255,255,255,0.8); font-size: 0.9rem; margin-bottom: 16px; }
+    .stats-card canvas { width: 100% !important; height: 200px !important; }
+
+    /* Testimonials */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .testimonial-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      position: relative;
+      transition: var(--transition);
+    }
+    .testimonial-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .testimonial-card::before {
+      content: '"';
+      position: absolute;
+      top: 16px;
+      left: 20px;
+      font-size: 5rem;
+      font-family: 'Georgia', serif;
+      color: rgba(0, 59, 122, 0.06);
+      line-height: 1;
+      pointer-events: none;
+    }
+    .testimonial-card p { font-size: 0.9rem; color: #555; line-height: 1.7; margin-bottom: 20px; position: relative; }
+    .testimonial-author { display: flex; align-items: center; gap: 12px; }
+    .testimonial-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .testimonial-author h5 { font-size: 0.9rem; margin-bottom: 2px; }
+    .testimonial-author span { font-size: 0.75rem; color: #888; }
+
+    /* Awards */
+    .awards { background: var(--light-gray); }
+    .awards-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 20px;
+    }
+    .award-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 24px 16px;
+      text-align: center;
+      border: 1px solid var(--border);
+      transition: var(--transition);
+    }
+    .award-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .award-card-icon {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+    }
+    .award-card-icon.a1 { background: rgba(201, 162, 39, 0.12); }
+    .award-card-icon.a2 { background: rgba(0, 168, 107, 0.1); }
+    .award-card-icon.a3 { background: rgba(0, 59, 122, 0.08); }
+    .award-card-icon.a4 { background: rgba(201, 162, 39, 0.12); }
+    .award-card-icon.a5 { background: rgba(0, 168, 107, 0.1); }
+    .award-card-icon.a6 { background: rgba(0, 59, 122, 0.08); }
+    .award-card h5 { font-size: 0.8rem; margin-bottom: 4px; }
+    .award-card span { font-size: 0.7rem; color: #888; }
+
+    /* CTA */
+    .cta-section {
+      background: linear-gradient(135deg, var(--primary), #002855);
+      color: var(--white);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .cta-section .section-title { color: var(--white); }
+    .cta-content { position: relative; z-index: 1; }
+    .cta-content h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); }
+    .cta-content p { font-size: 1.1rem; color: rgba(255,255,255,0.7); margin-bottom: 36px; }
+    .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    /* Footer */
+    .footer {
+      background: #001a36;
+      color: rgba(255,255,255,0.7);
+      padding: 80px 24px 40px;
+    }
+    .footer-grid {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+    }
+    .footer h4 { color: var(--white); font-size: 0.9rem; margin-bottom: 20px; }
+    .footer-brand h3 { color: var(--white); font-size: 1.2rem; margin-bottom: 12px; }
+    .footer-brand p { font-size: 0.85rem; line-height: 1.7; margin-bottom: 16px; }
+    .footer-links { list-style: none; }
+    .footer-links li { margin-bottom: 10px; }
+    .footer-links a {
+      color: rgba(255,255,255,0.6);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: var(--transition);
+    }
+    .footer-links a:hover { color: var(--accent-gold); }
+    .footer-bottom {
+      max-width: 1280px;
+      margin: 48px auto 0;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.8rem;
+    }
+    .footer-social { display: flex; gap: 12px; }
+    .footer-social a {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+    .footer-social a:hover { background: var(--accent-gold); }
+
+    /* Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* Mobile Navigation Overlay */
+    .nav-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 999;
+    }
+    .nav-overlay.active { display: block; }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .hero-content { grid-template-columns: 1fr; text-align: center; }
+      .hero-subtitle { max-width: 100%; }
+      .hero-ctas { justify-content: center; }
+      .hero-visual { order: -1; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .insights-grid { grid-template-columns: repeat(2, 1fr); }
+      .research-grid { grid-template-columns: repeat(2, 1fr); }
+      .awards-grid { grid-template-columns: repeat(3, 1fr); }
+      .stats-grid { grid-template-columns: 1fr; }
+      .digital-grid { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-links.active {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background: rgba(255,255,255,0.98);
+        backdrop-filter: blur(20px);
+        padding: 16px;
+        border-bottom: 1px solid var(--border);
+        box-shadow: var(--shadow-lg);
+      }
+      .nav-toggle { display: flex; }
+      .about-grid { grid-template-columns: 1fr; }
+      .insights-grid { grid-template-columns: 1fr; }
+      .research-grid { grid-template-columns: 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .awards-grid { grid-template-columns: repeat(2, 1fr); }
+      .services-grid { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <div class="nav-logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+        </div>
+        <div class="nav-logo-text">Bank Sumut<span>Treasury Division</span></div>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Treasury</a></li>
+        <li><a href="#services">Products & Services</a></li>
+        <li><a href="#insights">Market Insight</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#contact" class="nav-cta">Contact Treasury</a></li>
+      </ul>
+    </div>
+  </nav>
+  <div class="nav-overlay" id="navOverlay"></div>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="hero-bg">
+      <div class="hero-bg-grid"></div>
+      <div class="hero-bg-orb"></div>
+      <div class="hero-bg-orb"></div>
+      <div class="hero-bg-orb"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="hero-badge"><span class="hero-badge-dot"></span> Bank Sumut Treasury Division</div>
+        <h1>Treasury Excellence <span>Driving Sustainable Growth</span></h1>
+        <p class="hero-subtitle">Providing integrated treasury solutions, liquidity management, foreign exchange, money market, fixed income investment, and risk management to support Indonesia's economic growth.</p>
+        <div class="hero-ctas">
+          <a href="#services" class="btn btn-primary">Explore Treasury</a>
+          <a href="#contact" class="btn btn-outline">Contact Treasury Expert</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-dashboard">
+          <div class="digital-mockup-header">
+            <div class="digital-mockup-dot"></div>
+            <div class="digital-mockup-dot"></div>
+            <div class="digital-mockup-dot"></div>
+          </div>
+          <div style="font-size:0.8rem;font-weight:600;color:var(--primary);margin-bottom:12px;">Treasury Performance Dashboard</div>
+          <div class="hero-chart-area">
+            <div class="hero-chart-line">
+              <svg viewBox="0 0 500 200" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#00A86B" stop-opacity="0.3"/>
+                    <stop offset="100%" stop-color="#00A86B" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <path d="M0,150 L50,140 L100,120 L150,130 L200,100 L250,110 L300,80 L350,90 L400,60 L450,70 L500,40" fill="none" stroke="#00A86B" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M0,150 L50,140 L100,120 L150,130 L200,100 L250,110 L300,80 L350,90 L400,60 L450,70 L500,40 L500,200 L0,200 Z" fill="url(#chartGrad)"/>
+              </svg>
+            </div>
+          </div>
+          <div class="hero-stats-row">
+            <div class="hero-stat-mini"><span class="num">IDR 12.5T</span><div class="label">Treasury Assets</div></div>
+            <div class="hero-stat-mini"><span class="num">98.2%</span><div class="label">Liquidity Ratio</div></div>
+            <div class="hero-stat-mini"><span class="num">+15.4%</span><div class="label">Trading Volume</div></div>
+          </div>
+        </div>
+        <div class="hero-float-card" style="top:8%;right:-4%;">💹 FX Trading Active</div>
+        <div class="hero-float-card" style="bottom:12%;left:-6%;">📊 Market Update Live</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Treasury -->
+  <section id="about">
+    <div class="section-container">
+      <div class="section-header reveal">
+        <span class="section-label">About Treasury</span>
+        <h2 class="section-title">Comprehensive Treasury Management</h2>
+        <p class="section-desc">The Treasury Division of Bank Sumut manages liquidity, funding, foreign exchange, money market, fixed income, and capital market activities to ensure financial stability and sustainable growth.</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-card reveal reveal-delay-1">
+          <div class="about-card-icon blue">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#003B7A" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          </div>
+          <h3>Liquidity Management</h3>
+          <p>Optimizing cash flow and maintaining adequate liquidity levels to meet all financial obligations while maximizing returns on surplus funds.</p>
+        </div>
+        <div class="about-card reveal reveal-delay-2">
+          <div class="about-card-icon green">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00A86B" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <h3>Funding Strategy</h3>
+          <p>Developing and executing diversified funding strategies across multiple instruments to ensure cost-effective access to capital markets.</p>
+        </div>
+        <div class="about-card reveal reveal-delay-3">
+          <div class="about-card-icon gold">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C9A227" stroke-width="2"><line x1="12" y1="2" x2="12" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <h3>Foreign Exchange</h3>
+          <p>Providing competitive FX rates and hedging solutions for corporate and institutional clients across major currency pairs.</p>
+        </div>
+        <div class="about-card reveal reveal-delay-1">
+          <div class="about-card-icon green">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00A86B" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          </div>
+          <h3>Money Market</h3>
+          <p>Active participation in interbank money markets for short-term borrowing, lending, and liquidity management operations.</p>
+        </div>
+        <div class="about-card reveal reveal-delay-2">
+          <div class="about-card-icon blue">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#003B7A" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <h3>Fixed Income Investment</h3>
+          <p>Managing a diversified portfolio of government and corporate bonds to generate stable returns while managing interest rate risk.</p>
+        </div>
+        <div class="about-card reveal reveal-delay-3">
+          <div class="about-card-icon gold">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C9A227" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </div>
+          <h3>Government Securities</h3>
+          <p>Strategic investment in SUN, SBI, and other government securities to support national development and portfolio diversification.</p>
+        </div>
+        <div class="about-card reveal reveal-delay-1">
+          <div class="about-card-icon blue">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#003B7A" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>
+          </div>
+          <h3>ALM Support</h3>
+          <p>Asset Liability Management support ensuring optimal balance sheet structure through gap analysis and duration matching.</p>
+        </div>
+        <div class="about-card reveal reveal-delay-2">
+          <div class="about-card-icon green">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00A86B" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          </div>
+          <h3>Interest Rate Risk</h3>
+          <p>Managing interest rate exposure through sophisticated hedging strategies, derivatives, and portfolio duration management.</p>
+        </div>
+        <div class="about-card reveal reveal-delay-3">
+          <div class="about-card-icon gold">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C9A227" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <h3>Capital Market</h3>
+          <p>Engaging in capital market activities including bond trading, repo transactions, and structured products for institutional clients.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Services -->
+  <section class="services" id="services">
+    <div class="section-container">
+      <div class="section-header reveal">
+        <span class="section-label">Products &amp; Services</span>
+        <h2 class="section-title">Core Treasury Services</h2>
+        <p class="section-desc">Comprehensive treasury solutions designed for corporate clients, government institutions, financial partners, and business enterprises.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card reveal reveal-delay-1">
+          <div class="service-card-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#003B7A" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          </div>
+          <h3>Liquidity Management</h3>
+          <p>Optimize cash positions with real-time monitoring, cash flow forecasting, and automated sweep mechanisms for maximum efficiency.</p>
+        </div>
+        <div class="service-card reveal reveal-delay-1">
+          <div class="service-card-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#003B7A" stroke-width="2"><line x1="12" y1="2" x2="12" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <h3>Money Market</h3>
+          <p>Access competitive interbank rates for short-term funding, placement, and liquidity operations across money market instruments.</p>
+        </div>
+        <div class="service-card reveal reveal-delay-2">
+          <div class="service-card-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#003B7A" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <h3>Foreign Exchange</h3>
+          <p>Competitive FX rates, spot, forward, and swap transactions across major and exotic currency pairs with fast execution.</p>
+        </div>
+        <div class="service-card reveal reveal-delay-2">
+          <div class="service-card-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#003B7A" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          </div>
+          <h3>Fixed Income Trading</h3>
+          <p>Government bonds, corporate bonds, and sukuk trading with deep market access and competitive pricing.</p>
+        </div>
+        <div class="service-card reveal reveal-delay-3">
+          <div class="service-card-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#003B7A" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/></svg>
+          </div>
+          <h3>Government Securities</h3>
+          <p>Strategic investment in SUN, SBSN, SBI, and other sovereign instruments for portfolio diversification and national development.</p>
+        </div>
+        <div class="service-card reveal reveal-delay-3">
+          <div class="service-card-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#003B7A" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+          </div>
+          <h3>Corporate Treasury Solutions</h3>
+          <p>Tailored treasury solutions for corporate clients including cash management, trade finance, and working capital optimization.</p>
+        </div>
+        <div class="service-card reveal reveal-delay-4">
+          <div class="service-card-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#003B7A" stroke-width="2"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/></svg>
+          </div>
+          <h3>Investment Portfolio</h3>
+          <p>Professional portfolio management with diversified asset allocation across fixed income, equity, and alternative investments.</p>
+        </div>
+        <div class="service-card reveal reveal-delay-4">
+          <div class="service-card-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#003B7A" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>Risk Management</h3>
+          <p>Comprehensive risk management framework covering market risk, credit risk, operational risk, and regulatory compliance.</p>
+        </div>
+        <div class="service-card reveal reveal-delay-1">
+          <div class="service-card-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#003B7A" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+          </div>
+          <h3>ALM Advisory</h3>
+          <p>Expert advisory on Asset Liability Management including gap analysis, NII simulation, and balance sheet optimization.</p>
+        </div>
+        <div class="service-card reveal reveal-delay-1">
+          <div class="service-card-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#003B7A" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12l2 2 4-4"/></svg>
+          </div>
+          <h3>Derivatives</h3>
+          <p>Interest rate swaps, cross-currency swaps, FX options, and structured derivatives for hedging and investment strategies.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KPI Dashboard -->
+  <section class="kpi" id="performance">
+    <div class="section-container">
+      <div class="section-header reveal">
+        <span class="section-label">Treasury Performance</span>
+        <h2 class="section-title">Key Performance Indicators</h2>
+        <p class="section-desc">Bank Sumut Treasury performance metrics demonstrating strength, growth, and institutional capability.</p>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-card reveal reveal-delay-1">
+          <span class="num" data-count="12.5">0</span>
+          <div class="label">Treasury Assets (IDR Trillion)</div>
+          <div class="trend up">▲ +8.2% YoY</div>
+        </div>
+        <div class="kpi-card reveal reveal-delay-2">
+          <span class="num" data-count="4500">0</span>
+          <div class="label">Trading Volume (IDR Billion)</div>
+          <div class="trend up">▲ +15.4% YoY</div>
+        </div>
+        <div class="kpi-card reveal reveal-delay-3">
+          <span class="num" data-count="98.2">0</span>
+          <div class="label">Liquidity Ratio (%)</div>
+          <div class="trend up">▲ +1.2%</div>
+        </div>
+        <div class="kpi-card reveal reveal-delay-4">
+          <span class="num" data-count="3200">0</span>
+          <div class="label">FX Transactions (IDR Billion)</div>
+          <div class="trend up">▲ +12.7% YoY</div>
+        </div>
+        <div class="kpi-card reveal reveal-delay-1">
+          <span class="num" data-count="8.7">0</span>
+          <div class="label">Investment Portfolio (IDR Trillion)</div>
+          <div class="trend up">▲ +6.5% YoY</div>
+        </div>
+        <div class="kpi-card reveal reveal-delay-2">
+          <span class="num" data-count="5.2">0</span>
+          <div class="label">Govt Securities (IDR Trillion)</div>
+          <div class="trend up">▲ +9.1% YoY</div>
+        </div>
+        <div class="kpi-card reveal reveal-delay-3">
+          <span class="num" data-count="850">0</span>
+          <div class="label">Corporate Customers</div>
+          <div class="trend up">▲ +18.3% YoY</div>
+        </div>
+        <div class="kpi-card reveal reveal-delay-4">
+          <span class="num" data-count="2.1">0</span>
+          <div class="label">Treasury Income (IDR Trillion)</div>
+          <div class="trend up">▲ +11.6% YoY</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Market Insights -->
+  <section id="insights">
+    <div class="section-container">
+      <div class="section-header reveal">
+        <span class="section-label">Market Insight</span>
+        <h2 class="section-title">Financial Market Intelligence</h2>
+        <p class="section-desc">Stay informed with the latest market analysis, economic outlook, and treasury insights from our expert research team.</p>
+      </div>
+      <div class="insights-grid">
+        <div class="insight-card reveal reveal-delay-1">
+          <div class="insight-card-img econ">
+            <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#003B7A" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+          </div>
+          <div class="insight-card-body">
+            <div class="insight-card-meta"><span class="insight-card-tag">Economic Outlook</span><span>Jun 2026</span></div>
+            <h4>Indonesia Economic Outlook Q3 2026</h4>
+            <p>GDP growth projected at 5.2% with strong domestic consumption and infrastructure investment driving momentum.</p>
+            <a href="#" class="insight-link">Read More →</a>
+          </div>
+        </div>
+        <div class="insight-card reveal reveal-delay-2">
+          <div class="insight-card-img rate">
+            <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#00A86B" stroke-width="1.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          </div>
+          <div class="insight-card-body">
+            <div class="insight-card-meta"><span class="insight-card-tag">Interest Rate</span><span>Jun 2026</span></div>
+            <h4>BI Rate Analysis &amp; Forecast</h4>
+            <p>Bank Indonesia maintains benchmark rate at 5.75% with potential easing in H2 2026 as inflation moderates.</p>
+            <a href="#" class="insight-link">Read More →</a>
+          </div>
+        </div>
+        <div class="insight-card reveal reveal-delay-3">
+          <div class="insight-card-img fx">
+            <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#C9A227" stroke-width="1.5"><line x1="12" y1="2" x2="12" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <div class="insight-card-body">
+            <div class="insight-card-meta"><span class="insight-card-tag">Exchange Rate</span><span>Jun 2026</span></div>
+            <h4>IDR Exchange Rate Forecast</h4>
+            <p>Rupiah expected to strengthen to IDR 15,200-15,500 range supported by trade surplus and foreign inflows.</p>
+            <a href="#" class="insight-link">Read More →</a>
+          </div>
+        </div>
+        <div class="insight-card reveal reveal-delay-1">
+          <div class="insight-card-img bond">
+            <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#6B46C1" stroke-width="1.5"><rect x="2" y="7" width="20" height="12" rx="2"/><path d="M6 11h4M6 15h8"/></svg>
+          </div>
+          <div class="insight-card-body">
+            <div class="insight-card-meta"><span class="insight-card-tag">Bond Market</span><span>Jun 2026</span></div>
+            <h4>Government Bond Market Update</h4>
+            <p>SUN 10-year yield at 6.85% with strong demand from domestic institutional investors and foreign inflows.</p>
+            <a href="#" class="insight-link">Read More →</a>
+          </div>
+        </div>
+        <div class="insight-card reveal reveal-delay-2">
+          <div class="insight-card-img liq">
+            <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/></svg>
+          </div>
+          <div class="insight-card-body">
+            <div class="insight-card-meta"><span class="insight-card-tag">Liquidity</span><span>Jun 2026</span></div>
+            <h4>Banking Liquidity Update</h4>
+            <p>System liquidity remains ample with LDR at 84.2%. Interbank rates stable within BI corridor expectations.</p>
+            <a href="#" class="insight-link">Read More →</a>
+          </div>
+        </div>
+        <div class="insight-card reveal reveal-delay-3">
+          <div class="insight-card-img inf">
+            <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+          </div>
+          <div class="insight-card-body">
+            <div class="insight-card-meta"><span class="insight-card-tag">Inflation</span><span>Jun 2026</span></div>
+            <h4>Inflation Report &amp; Analysis</h4>
+            <p>CPI inflation at 2.8%, within BI target range. Core inflation stable with manageable food price pressures.</p>
+            <a href="#" class="insight-link">Read More →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Research & Publications -->
+  <section class="research" id="research">
+    <div class="section-container">
+      <div class="section-header reveal">
+        <span class="section-label">Research &amp; Publications</span>
+        <h2 class="section-title">Treasury Research Portal</h2>
+        <p class="section-desc">Access our comprehensive research reports, market analysis, and treasury publications from our expert team.</p>
+      </div>
+      <div class="research-grid">
+        <div class="research-card reveal reveal-delay-1">
+          <div class="research-card-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#003B7A" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </div>
+          <h4>Treasury Outlook 2026</h4>
+          <p>Comprehensive annual treasury outlook covering market forecasts, strategy, and risk management framework.</p>
+          <a href="#" class="btn btn-outline">Download PDF</a>
+        </div>
+        <div class="research-card reveal reveal-delay-2">
+          <div class="research-card-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#003B7A" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg>
+          </div>
+          <h4>Weekly Market Review</h4>
+          <p>Weekly analysis of market movements, economic indicators, and trading strategy recommendations.</p>
+          <a href="#" class="btn btn-outline">Download PDF</a>
+        </div>
+        <div class="research-card reveal reveal-delay-3">
+          <div class="research-card-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#003B7A" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <h4>Monthly Economic Report</h4>
+          <p>Monthly macroeconomic analysis with GDP, inflation, trade, and monetary policy insights.</p>
+          <a href="#" class="btn btn-outline">Download PDF</a>
+        </div>
+        <div class="research-card reveal reveal-delay-1">
+          <div class="research-card-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#003B7A" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <h4>Investment Strategy</h4>
+          <p>Strategic investment recommendations across fixed income, FX, and money market instruments for optimal returns.</p>
+          <a href="#" class="btn btn-outline">Download PDF</a>
+        </div>
+        <div class="research-card reveal reveal-delay-2">
+          <div class="research-card-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#003B7A" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/></svg>
+          </div>
+          <h4>ALCO Summary</h4>
+          <p>Asset Liability Committee summary with balance sheet analysis, NII forecast, and risk metrics.</p>
+          <a href="#" class="btn btn-outline">Download PDF</a>
+        </div>
+        <div class="research-card reveal reveal-delay-3">
+          <div class="research-card-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#003B7A" stroke-width="2"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/></svg>
+          </div>
+          <h4>Financial Market Research</h4>
+          <p>In-depth research on financial market trends, regulatory changes, and their impact on treasury operations.</p>
+          <a href="#" class="btn btn-outline">Download PDF</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose -->
+  <section id="why">
+    <div class="section-container">
+      <div class="section-header reveal">
+        <span class="section-label">Why Choose Us</span>
+        <h2 class="section-title">Why Bank Sumut Treasury</h2>
+        <p class="section-desc">Partner with a trusted, experienced, and innovative treasury team committed to delivering excellence.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-item reveal reveal-delay-1">
+          <div class="why-check">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00A86B" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div>
+            <h4>Experienced Treasury Team</h4>
+            <p>Dedicated team of seasoned treasury professionals with deep market knowledge and execution expertise.</p>
+          </div>
+        </div>
+        <div class="why-item reveal reveal-delay-1">
+          <div class="why-check">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00A86B" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div>
+            <h4>Strong Risk Management</h4>
+            <p>Robust risk management framework aligned with international standards and regulatory requirements.</p>
+          </div>
+        </div>
+        <div class="why-item reveal reveal-delay-2">
+          <div class="why-check">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00A86B" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div>
+            <h4>Competitive Pricing</h4>
+            <p>Competitive rates across FX, money market, and fixed income instruments with transparent pricing.</p>
+          </div>
+        </div>
+        <div class="why-item reveal reveal-delay-2">
+          <div class="why-check">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00A86B" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div>
+            <h4>Regional Market Leadership</h4>
+            <p>Leading regional development bank with strong presence across North Sumatra and Indonesian markets.</p>
+          </div>
+        </div>
+        <div class="why-item reveal reveal-delay-3">
+          <div class="why-check">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00A86B" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div>
+            <h4>Fast Execution</h4>
+            <p>Streamlined processes ensuring rapid transaction execution and efficient trade settlement.</p>
+          </div>
+        </div>
+        <div class="why-item reveal reveal-delay-3">
+          <div class="why-check">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00A86B" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div>
+            <h4>Trusted Banking Partner</h4>
+            <p>Established track record as a reliable banking partner for government, corporate, and institutional clients.</p>
+          </div>
+        </div>
+        <div class="why-item reveal reveal-delay-4">
+          <div class="why-check">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00A86B" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div>
+            <h4>Regulatory Compliance</h4>
+            <p>Full compliance with OJK, BI, and international regulatory standards ensuring secure treasury operations.</p>
+          </div>
+        </div>
+        <div class="why-item reveal reveal-delay-4">
+          <div class="why-check">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00A86B" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div>
+            <h4>Professional Advisory</h4>
+            <p>Expert advisory services tailored to your treasury, investment, and risk management needs.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Digital Treasury Solutions -->
+  <section id="digital" style="background: var(--light-gray);">
+    <div class="section-container">
+      <div class="section-header reveal">
+        <span class="section-label">Digital Treasury</span>
+        <h2 class="section-title">Digital Treasury Solutions</h2>
+        <p class="section-desc">Leveraging technology to deliver seamless, real-time treasury services through our digital platform.</p>
+      </div>
+      <div class="digital-grid">
+        <div class="digital-mockup reveal reveal-delay-1">
+          <div class="digital-mockup-inner">
+            <div class="digital-mockup-header">
+              <div class="digital-mockup-dot"></div>
+              <div class="digital-mockup-dot"></div>
+              <div class="digital-mockup-dot"></div>
+            </div>
+            <div style="font-size:0.8rem;font-weight:600;color:var(--primary);margin-bottom:12px;">Treasury Dashboard</div>
+            <div class="digital-mockup-row">
+              <div class="digital-mockup-cell"><span class="num">IDR 15,350</span>USD/IDR</div>
+              <div class="digital-mockup-cell"><span class="num">5.75%</span>BI Rate</div>
+              <div class="digital-mockup-cell"><span class="num">6.85%</span>SUN 10Y</div>
+            </div>
+            <div class="digital-mockup-row">
+              <div class="digital-mockup-cell"><span class="num">98.2%</span>LCR</div>
+              <div class="digital-mockup-cell"><span class="num">4.2T</span>Volume</div>
+              <div class="digital-mockup-cell"><span class="num">▲0.8%</span>P&L</div>
+            </div>
+            <div class="digital-mockup-chart"></div>
+            <div style="font-size:0.7rem;color:#888;margin-top:8px;text-align:center;">Real-time market data • Last updated: 11:25 WIB</div>
+          </div>
+        </div>
+        <div class="digital-features">
+          <div class="digital-feature reveal reveal-delay-1">
+            <div class="digital-feature-icon d1">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#003B7A" stroke-width="2"><line x1="12" y1="2" x2="12" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <div><h4>Online FX Trading</h4><p>Execute FX transactions online with competitive real-time rates and instant confirmation.</p></div>
+          </div>
+          <div class="digital-feature reveal reveal-delay-2">
+            <div class="digital-feature-icon d2">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00A86B" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div><h4>Real-Time Rates</h4><p>Live streaming FX, money market, and bond yields with customizable watchlists.</p></div>
+          </div>
+          <div class="digital-feature reveal reveal-delay-2">
+            <div class="digital-feature-icon d3">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C9A227" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/></svg>
+            </div>
+            <div><h4>Treasury Dashboard</h4><p>Comprehensive dashboard with portfolio analytics, P&L tracking, and risk metrics.</p></div>
+          </div>
+          <div class="digital-feature reveal reveal-delay-3">
+            <div class="digital-feature-icon d4">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#005BAC" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+            </div>
+            <div><h4>Market Alerts</h4><p>Customizable alerts for rate movements, economic events, and portfolio triggers.</p></div>
+          </div>
+          <div class="digital-feature reveal reveal-delay-3">
+            <div class="digital-feature-icon d5">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00A86B" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            </div>
+            <div><h4>Investment Monitoring</h4><p>Track investment portfolio performance with MTM valuation and duration analysis.</p></div>
+          </div>
+          <div class="digital-feature reveal reveal-delay-4">
+            <div class="digital-feature-icon d6">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C9A227" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>
+            </div>
+            <div><h4>Corporate Portal</h4><p>Secure corporate client portal for transaction history, reporting, and trade confirmations.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Statistics -->
+  <section class="stats" id="statistics">
+    <div class="section-container">
+      <div class="section-header reveal">
+        <span class="section-label">Statistics</span>
+        <h2 class="section-title">Growth Trajectory</h2>
+      </div>
+      <div class="stats-grid">
+        <div class="stats-card reveal reveal-delay-1">
+          <h4>FX Trading Growth</h4>
+          <canvas id="chartFX"></canvas>
+        </div>
+        <div class="stats-card reveal reveal-delay-2">
+          <h4>Treasury Income</h4>
+          <canvas id="chartIncome"></canvas>
+        </div>
+        <div class="stats-card reveal reveal-delay-3">
+          <h4>Liquidity Position</h4>
+          <canvas id="chartLiquidity"></canvas>
+        </div>
+        <div class="stats-card reveal reveal-delay-1">
+          <h4>Investment Growth</h4>
+          <canvas id="chartInvestment"></canvas>
+        </div>
+        <div class="stats-card reveal reveal-delay-2">
+          <h4>Customer Growth</h4>
+          <canvas id="chartCustomers"></canvas>
+        </div>
+        <div class="stats-card reveal reveal-delay-3">
+          <h4>Market Share</h4>
+          <canvas id="chartMarketShare"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testimonials">
+    <div class="section-container">
+      <div class="section-header reveal">
+        <span class="section-label">Testimonials</span>
+        <h2 class="section-title">Trusted by Leaders</h2>
+        <p class="section-desc">Hear from our corporate clients, government partners, and institutional stakeholders.</p>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card reveal reveal-delay-1">
+          <p>Bank Sumut Treasury has been our trusted partner for FX and liquidity management. Their competitive rates and fast execution consistently exceed our expectations.</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">AR</div>
+            <div><h5>Andi Rahman</h5><span>CFO, PT Agro Nusantara</span></div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal reveal-delay-2">
+          <p>The treasury team's market intelligence and advisory services have been invaluable for our investment strategy. Their insights on bond markets are exceptional.</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">SW</div>
+            <div><h5>Sari Wijaya</h5><span>Director of Finance, Pemprov Sumut</span></div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal reveal-delay-3">
+          <p>Professional, responsive, and deeply knowledgeable. Bank Sumut's digital treasury platform has transformed how we manage our corporate treasury operations.</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">BH</div>
+            <div><h5>Budi Hartono</h5><span>Treasurer, PT Medan Industrial Estate</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Awards -->
+  <section class="awards" id="awards">
+    <div class="section-container">
+      <div class="section-header reveal">
+        <span class="section-label">Recognition</span>
+        <h2 class="section-title">Awards &amp; Recognition</h2>
+      </div>
+      <div class="awards-grid">
+        <div class="award-card reveal reveal-delay-1">
+          <div class="award-card-icon a1">🏆</div>
+          <h5>Best Treasury</h5>
+          <span>Regional Bank 2025</span>
+        </div>
+        <div class="award-card reveal reveal-delay-2">
+          <div class="award-card-icon a2">⭐</div>
+          <h5>Best Regional Bank</h5>
+          <span>Indonesia Banking Award</span>
+        </div>
+        <div class="award-card reveal reveal-delay-3">
+          <div class="award-card-icon a3">🛡️</div>
+          <h5>Risk Management</h5>
+          <span>Excellence Award 2025</span>
+        </div>
+        <div class="award-card reveal reveal-delay-4">
+          <div class="award-card-icon a4">💡</div>
+          <h5>Digital Innovation</h5>
+          <span>Banking Technology 2025</span>
+        </div>
+        <div class="award-card reveal reveal-delay-1">
+          <div class="award-card-icon a5">✓</div>
+          <h5>Compliance</h5>
+          <span>OJK Recognition</span>
+        </div>
+        <div class="award-card reveal reveal-delay-2">
+          <div class="award-card-icon a6">🏛️</div>
+          <h5>Governance</h5>
+          <span>GCG Excellence 2025</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section" id="contact">
+    <div class="section-container">
+      <div class="cta-content reveal">
+        <span class="section-label" style="color: var(--accent-gold);">Get In Touch</span>
+        <h2 class="section-title">Partner with Bank Sumut Treasury</h2>
+        <p>Let's discuss how our treasury solutions can support your financial goals and drive sustainable growth.</p>
+        <div class="cta-buttons">
+          <a href="#" class="btn btn-gold">Contact Treasury</a>
+          <a href="#" class="btn" style="background: transparent; color: var(--white); border: 2px solid rgba(255,255,255,0.3);">Schedule Consultation</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>Bank Sumut Treasury</h3>
+        <p>The Treasury Division of PT Bank Pembangunan Daerah Sumatera Utara — delivering integrated treasury solutions, liquidity management, and capital market expertise.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Treasury</a></li>
+          <li><a href="#services">Products &amp; Services</a></li>
+          <li><a href="#insights">Market Insight</a></li>
+          <li><a href="#research">Research</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul class="footer-links">
+          <li>Jl. Imam Bonjol No. 18</li>
+          <li>Medan 20152, Sumatera Utara</li>
+          <li>Indonesia</li>
+          <li>+62 61 451 5100</li>
+          <li>treasury@banksumut.co.id</li>
+          <li>Mon–Fri, 08:00–16:00 WIB</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul class="footer-links">
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Disclaimer</a></li>
+          <li><a href="#">Regulatory Information</a></li>
+          <li><a href="#">OJK Licensed</a></li>
+          <li><a href="#">LPS Guaranteed</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Bank Sumut Treasury Division. All rights reserved. Licensed and supervised by OJK.</span>
+      <div class="footer-social">
+        <a href="#" aria-label="LinkedIn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2zM4 6a2 2 0 100-4 2 2 0 000 4z"/></svg>
+        </a>
+        <a href="#" aria-label="Instagram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5"/></svg>
+        </a>
+        <a href="#" aria-label="YouTube">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M22.54 6.42a2.78 2.78 0 00-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 00-1.94 2A29.94 29.94 0 001 12a29.94 29.94 0 00.46 5.58 2.78 2.78 0 001.94 2C5.12 20 12 20 12 20s6.88 0 8.6-.46a2.78 2.78 0 001.94-2A29.94 29.94 0 0023 12a29.94 29.94 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#001a36"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Sticky navigation
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // Mobile menu toggle
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+    const navOverlay = document.getElementById('navOverlay');
+    navToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+      navOverlay.classList.toggle('active');
+    });
+    navOverlay.addEventListener('click', () => {
+      navLinks.classList.remove('active');
+      navOverlay.classList.remove('active');
+    });
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+        navOverlay.classList.remove('active');
+      });
+    });
+
+    // Scroll reveal
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // Animated counters
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const target = parseFloat(el.getAttribute('data-count'));
+          const isFloat = el.getAttribute('data-count').includes('.');
+          const duration = 2000;
+          const start = performance.now();
+
+          function updateCounter(now) {
+            const elapsed = now - start;
+            const progress = Math.min(elapsed / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const current = target * eased;
+
+            if (isFloat) {
+              el.textContent = current.toFixed(1);
+            } else if (target >= 1000) {
+              el.textContent = Math.floor(current).toLocaleString();
+            } else {
+              el.textContent = Math.floor(current);
+            }
+
+            if (progress < 1) {
+              requestAnimationFrame(updateCounter);
+            } else {
+              el.textContent = isFloat ? target.toFixed(1) : target >= 1000 ? target.toLocaleString() : target;
+            }
+          }
+
+          requestAnimationFrame(updateCounter);
+          counterObserver.unobserve(el);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('[data-count]').forEach(el => counterObserver.observe(el));
+
+    // Parallax hero
+    window.addEventListener('scroll', () => {
+      const hero = document.querySelector('.hero');
+      const bg = hero.querySelector('.hero-bg');
+      if (bg && window.scrollY < hero.offsetHeight) {
+        bg.style.transform = `translateY(${window.scrollY * 0.4}px)`;
+      }
+    });
+
+    // Chart.js charts
+    const chartDefaults = {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { grid: { color: 'rgba(255,255,255,0.06)' }, ticks: { color: 'rgba(255,255,255,0.5)', font: { size: 10 } } },
+        y: { grid: { color: 'rgba(255,255,255,0.06)' }, ticks: { color: 'rgba(255,255,255,0.5)', font: { size: 10 } } }
+      }
+    };
+
+    function createChart(id, data, borderColor, bgColor) {
+      const ctx = document.getElementById(id);
+      if (!ctx) return;
+      new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: ['2022', '2023', '2024', '2025', '2026'],
+          datasets: [{
+            data: data,
+            borderColor: borderColor,
+            backgroundColor: bgColor,
+            borderWidth: 2,
+            fill: true,
+            tension: 0.4,
+            pointRadius: 0,
+            pointHoverRadius: 4,
+            pointHoverBackgroundColor: borderColor
+          }]
+        },
+        options: chartDefaults
+      });
+    }
+
+    createChart('chartFX', [100, 135, 168, 210, 265], '#00A86B', 'rgba(0,168,107,0.15)');
+    createChart('chartIncome', [80, 105, 130, 168, 210], '#C9A227', 'rgba(201,162,39,0.15)');
+    createChart('chartLiquidity', [92, 94, 95, 96.5, 98.2], '#5B9BD5', 'rgba(91,155,213,0.15)');
+    createChart('chartInvestment', [120, 155, 190, 230, 285], '#00A86B', 'rgba(0,168,107,0.15)');
+    createChart('chartCustomers', [200, 320, 480, 650, 850], '#C9A227', 'rgba(201,162,39,0.15)');
+    createChart('chartMarketShare', [8, 10, 12.5, 15, 18.5], '#5B9BD5', 'rgba(91,155,213,0.15)');
+  </script>
+</body>
+</html>

@@ -1,0 +1,216 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String    @id @default(uuid())
+  name          String
+  email         String    @unique
+  password      String
+  role          Role      @default(VIEWER)
+  department    String    @default("Treasury")
+  avatar        String?
+  isActive      Boolean   @default(true)
+  lastLoginAt   DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  auditLogs     AuditLog[]
+  approvals     Approval[]
+}
+
+enum Role {
+  ADMIN
+  TREASURY_HEAD
+  DEALER
+  ANALYST
+  SALES
+  VIEWER
+}
+
+model MarketData {
+  id            String   @id @default(uuid())
+  symbol        String   @unique
+  name          String
+  value         Float
+  change        Float
+  changePercent Float
+  weeklyChange  Float
+  monthlyChange Float
+  sparklineData Json
+  currency      String?
+  category      String
+  lastUpdated   DateTime @default(now())
+}
+
+model EconomicIndicator {
+  id            String   @id @default(uuid())
+  name          String
+  country       String
+  value         Float
+  previousValue Float
+  unit          String
+  frequency     String
+  lastUpdated   DateTime @default(now())
+  trend         String   @default("stable")
+}
+
+model EconomicCalendarEvent {
+  id         String   @id @default(uuid())
+  title      String
+  country    String
+  date       DateTime
+  time       String
+  importance String
+  previous   Float?
+  forecast   Float?
+  actual     Float?
+  category   String
+  createdAt  DateTime @default(now())
+}
+
+model NewsArticle {
+  id          String   @id @default(uuid())
+  title       String
+  summary     String
+  source      String
+  category    String
+  url         String
+  imageUrl    String?
+  publishedAt DateTime
+  readingTime Int
+  region      String
+  isPublished Boolean  @default(true)
+  createdAt   DateTime @default(now())
+}
+
+model ResearchReport {
+  id          String   @id @default(uuid())
+  title       String
+  type        String
+  summary     String
+  author      String
+  publishedAt DateTime
+  downloadUrl String?
+  fileType    String?
+  isPublished Boolean  @default(true)
+  createdAt   DateTime @default(now())
+}
+
+model TreasuryPosition {
+  id           String   @id @default(uuid())
+  type         String
+  amount       Float
+  currency     String
+  rate         Float
+  startDate    DateTime
+  maturityDate DateTime
+  counterparty String
+  status       String   @default("active")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model BondPortfolio {
+  id               String   @id @default(uuid())
+  isin             String   @unique
+  series           String
+  issuer           String
+  classification   String
+  nominal          Float
+  coupon           Float
+  yieldToMaturity  Float
+  duration         Float
+  modifiedDuration Float
+  dv01             Float
+  marketValue      Float
+  accruedInterest  Float
+  maturityDate     DateTime
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+model LiquidityPosition {
+  id              String   @id @default(uuid())
+  date            DateTime
+  cashPosition    Float
+  liquidityBuffer Float
+  alNcd           Float
+  alDpk           Float
+  lcr             Float
+  nsfr            Float
+  liquidityGap    Float
+  createdAt       DateTime @default(now())
+}
+
+model FXPosition {
+  id        String   @id @default(uuid())
+  currency  String
+  long      Float
+  short     Float
+  net       Float
+  dailyPL   Float
+  updatedAt DateTime @default(now())
+}
+
+model YieldCurvePoint {
+  id    String   @id @default(uuid())
+  curve String
+  tenor String
+  rate  Float
+  date  DateTime @default(now())
+}
+
+model AIAnalysis {
+  id                  String   @id @default(uuid())
+  title               String
+  executiveSummary    String
+  marketDrivers       Json
+  risks               Json
+  opportunities       Json
+  treasuryImplication String
+  suggestedAction     String
+  confidenceScore     Float
+  generatedAt         DateTime @default(now())
+}
+
+model AuditLog {
+  id        String   @id @default(uuid())
+  userId    String
+  action    String
+  resource  String
+  details   String
+  ipAddress String
+  timestamp DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+}
+
+model Approval {
+  id         String   @id @default(uuid())
+  type       String
+  resourceId String
+  status     String   @default("pending")
+  requestedBy String
+  approvedBy String?
+  comments   String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  requester  User     @relation("RequestedApprovals", fields: [requestedBy], references: [id])
+  approver   User?    @relation("ApprovedApprovals", fields: [approvedBy], references: [id])
+}
+
+model Banner {
+  id        String   @id @default(uuid())
+  title     String
+  subtitle  String?
+  imageUrl  String
+  link      String?
+  isActive  Boolean  @default(true)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

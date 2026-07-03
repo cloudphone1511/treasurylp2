@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bank Sumut Treasury Market Intelligence — Real-time market insights, macroeconomic analysis, FX rates, bond markets, commodities, and economic outlook for strategic treasury decisions.">
+  <meta name="theme-color" content="#003B7A">
+  <title>Market Intelligence — Bank Sumut Treasury</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg-primary: #F5F7FA;
+      --bg-card: #FFFFFF;
+      --bg-sidebar: #FFFFFF;
+      --text-primary: #1A1A1A;
+      --text-secondary: #555555;
+      --text-muted: #888888;
+      --border: #E8ECF1;
+      --border-light: #F0F2F5;
+      --navy: #003B7A;
+      --navy-light: #005BAC;
+      --green: #00A86B;
+      --gold: #C9A227;
+      --red: #E74C3C;
+      --amber: #F59E0B;
+      --radius: 10px;
+      --radius-lg: 14px;
+      --shadow-sm: 0 1px 3px rgba(0,30,60,0.04);
+      --shadow-md: 0 4px 16px rgba(0,30,60,0.06);
+      --shadow-lg: 0 8px 32px rgba(0,30,60,0.08);
+      --sidebar-w: 220px;
+      --transition: 0.2s cubic-bezier(0.4,0,0.2,1);
+    }
+    [data-theme="dark"] {
+      --bg-primary: #0F1923;
+      --bg-card: #172231;
+      --bg-sidebar: #131D2C;
+      --text-primary: #E8ECF1;
+      --text-secondary: #9AA8B8;
+      --text-muted: #6B7D90;
+      --border: #243447;
+      --border-light: #1E2D3D;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.2);
+      --shadow-md: 0 4px 16px rgba(0,0,0,0.25);
+      --shadow-lg: 0 8px 32px rgba(0,0,0,0.3);
+    }
+    *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; font-size:15px; }
+    body {
+      font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:var(--bg-primary);
+      color:var(--text-primary);
+      line-height:1.5;
+      -webkit-font-smoothing:antialiased;
+      display:flex;
+      min-height:100vh;
+    }
+    .mono { font-family:'IBM Plex Mono', monospace; }
+    h1,h2,h3,h4,h5,h6 { font-family:'Poppins',sans-serif; font-weight:700; color:var(--text-primary); }
+    a { color:var(--navy-light); text-decoration:none; }
+    [data-theme="dark"] a { color:#4DA3FF; }
+
+    /* Sidebar */
+    .sidebar {
+      width:var(--sidebar-w);
+      min-width:var(--sidebar-w);
+      height:100vh;
+      position:fixed;
+      top:0; left:0;
+      background:var(--bg-sidebar);
+      border-right:1px solid var(--border);
+      display:flex;
+      flex-direction:column;
+      z-index:100;
+      transition:transform var(--transition);
+      overflow-y:auto;
+    }
+    .sidebar-brand {
+      padding:20px; border-bottom:1px solid var(--border);
+      display:flex; align-items:center; gap:10px;
+    }
+    .sidebar-brand-icon {
+      width:36px; height:36px; border-radius:8px;
+      background:linear-gradient(135deg, var(--navy), var(--navy-light));
+      display:flex; align-items:center; justify-content:center; flex-shrink:0;
+    }
+    .sidebar-brand-text { font-family:'Poppins',sans-serif; font-weight:700; font-size:0.85rem; color:var(--text-primary); line-height:1.2; }
+    .sidebar-brand-text span { display:block; font-size:0.6rem; font-weight:500; color:var(--green); letter-spacing:0.06em; text-transform:uppercase; }
+    .sidebar-nav { flex:1; padding:12px 8px; overflow-y:auto; }
+    .sidebar-section { font-size:0.65rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-muted); padding:16px 12px 8px; }
+    .sidebar-link {
+      display:flex; align-items:center; gap:10px;
+      padding:9px 12px; border-radius:8px;
+      font-size:0.8rem; font-weight:500; color:var(--text-secondary); cursor:pointer;
+      transition:all var(--transition); text-decoration:none; margin-bottom:1px;
+    }
+    .sidebar-link:hover { background:rgba(0,59,122,0.06); color:var(--navy); }
+    [data-theme="dark"] .sidebar-link:hover { background:rgba(77,163,255,0.08); color:#4DA3FF; }
+    .sidebar-link.active { background:rgba(0,59,122,0.1); color:var(--navy); font-weight:600; }
+    [data-theme="dark"] .sidebar-link.active { background:rgba(77,163,255,0.12); color:#4DA3FF; }
+    .sidebar-bottom { padding:12px 8px; border-top:1px solid var(--border); }
+    .theme-toggle {
+      display:flex; align-items:center; gap:8px; padding:9px 12px;
+      border-radius:8px; cursor:pointer; border:none; background:none;
+      font-size:0.8rem; color:var(--text-secondary); width:100%; text-align:left;
+      font-family:'Inter',sans-serif; transition:all var(--transition);
+    }
+    .theme-toggle:hover { background:rgba(0,59,122,0.06); }
+
+    /* Main Content */
+    .main { flex:1; margin-left:var(--sidebar-w); min-width:0; }
+    .topbar {
+      position:sticky; top:0; z-index:50;
+      background:var(--bg-primary);
+      border-bottom:1px solid var(--border);
+      padding:0 24px; height:52px;
+      display:flex; align-items:center; gap:16px;
+      backdrop-filter:blur(8px);
+    }
+    .topbar-breadcrumb { font-size:0.75rem; color:var(--text-muted); }
+    .topbar-breadcrumb span { color:var(--text-primary); font-weight:600; }
+    .topbar-right { margin-left:auto; display:flex; align-items:center; gap:12px; font-size:0.75rem; color:var(--text-secondary); }
+    .topbar-time { display:flex; align-items:center; gap:6px; }
+    .live-dot { width:7px; height:7px; border-radius:50%; background:var(--green); animation:pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+    /* Ticker */
+    .ticker-wrap {
+      background:var(--bg-card); border-bottom:1px solid var(--border);
+      overflow:hidden; height:36px; display:flex; align-items:center;
+    }
+    .ticker {
+      display:flex; gap:40px; animation:tickerScroll 60s linear infinite;
+      padding:0 20px; white-space:nowrap;
+    }
+    @keyframes tickerScroll { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+    .ticker-item { font-size:0.75rem; font-family:'IBM Plex Mono',monospace; font-weight:500; display:flex; align-items:center; gap:6px; }
+    .ticker-item.up { color:var(--green); } .ticker-item.down { color:var(--red); } .ticker-item.neutral { color:var(--text-secondary); }
+
+    /* Page Content */
+    .content { padding:24px; max-width:1440px; }
+    .section-block { margin-bottom:40px; }
+    .section-header { margin-bottom:20px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+    .section-title { font-size:1.2rem; font-weight:700; }
+    .section-subtitle { font-size:0.8rem; color:var(--text-muted); }
+    .section-actions { display:flex; gap:8px; }
+
+    /* Cards */
+    .card {
+      background:var(--bg-card); border:1px solid var(--border);
+      border-radius:var(--radius-lg); padding:20px;
+      box-shadow:var(--shadow-sm); transition:all var(--transition);
+    }
+    .card:hover { box-shadow:var(--shadow-md); }
+    .card-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+    .card-title { font-size:0.75rem; font-weight:600; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.04em; }
+    .card-value { font-size:1.3rem; font-weight:700; font-family:'IBM Plex Mono',monospace; }
+    .card-change { font-size:0.72rem; font-weight:600; }
+    .card-change.up { color:var(--green); } .card-change.down { color:var(--red); }
+
+    /* Grids */
+    .grid-2 { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+    .grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .grid-4 { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+    .grid-5 { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; }
+    .grid-6 { display:grid; grid-template-columns:repeat(6,1fr); gap:12px; }
+    .grid-8 { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+    .grid-market { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:12px; }
+
+    /* Market Card */
+    .mkt-card {
+      background:var(--bg-card); border:1px solid var(--border);
+      border-radius:var(--radius); padding:14px 16px;
+      transition:all var(--transition); cursor:pointer;
+    }
+    .mkt-card:hover { border-color:var(--navy-light); box-shadow:var(--shadow-md); transform:translateY(-1px); }
+    .mkt-card-header { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px; }
+    .mkt-card-symbol { font-size:0.7rem; font-weight:600; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.04em; }
+    .mkt-card-price { font-size:1.15rem; font-weight:700; font-family:'IBM Plex Mono',monospace; margin-bottom:2px; }
+    .mkt-card-change { font-size:0.7rem; font-weight:600; }
+    .mkt-card-spark { height:32px; margin-top:8px; }
+    .mkt-card-spark canvas { width:100% !important; height:100% !important; }
+
+    /* Buttons */
+    .btn {
+      display:inline-flex; align-items:center; gap:6px;
+      padding:8px 16px; border-radius:8px; font-size:0.8rem;
+      font-weight:600; cursor:pointer; border:none; transition:all var(--transition);
+      font-family:'Inter',sans-serif; text-decoration:none;
+    }
+    .btn-primary { background:var(--navy); color:#fff; }
+    .btn-primary:hover { background:var(--navy-light); }
+    .btn-outline { background:transparent; color:var(--navy); border:1.5px solid var(--navy); }
+    .btn-outline:hover { background:var(--navy); color:#fff; }
+    .btn-sm { padding:5px 10px; font-size:0.72rem; border-radius:6px; }
+    .btn-ghost { background:transparent; color:var(--text-secondary); }
+    .btn-ghost:hover { background:rgba(0,30,60,0.04); }
+
+    /* Badge */
+    .badge {
+      display:inline-flex; align-items:center; gap:4px;
+      padding:3px 10px; border-radius:100px; font-size:0.68rem; font-weight:600;
+    }
+    .badge-green { background:rgba(0,168,107,0.1); color:var(--green); }
+    .badge-red { background:rgba(231,76,60,0.1); color:var(--red); }
+    .badge-amber { background:rgba(245,158,11,0.1); color:var(--amber); }
+    .badge-blue { background:rgba(0,59,122,0.08); color:var(--navy); }
+
+    /* Tables */
+    .table-wrap { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; font-size:0.78rem; }
+    th { text-align:left; padding:10px 12px; font-weight:600; color:var(--text-muted); font-size:0.7rem; text-transform:uppercase; letter-spacing:0.04em; border-bottom:2px solid var(--border); white-space:nowrap; }
+    td { padding:10px 12px; border-bottom:1px solid var(--border-light); white-space:nowrap; }
+    tr:hover td { background:rgba(0,59,122,0.02); }
+
+    /* Heatmap */
+    .heatmap-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+    .heatmap-cell { border-radius:8px; padding:16px; text-align:center; border:1px solid var(--border); transition:all var(--transition); }
+    .heatmap-cell:hover { transform:scale(1.02); }
+
+    /* AI Chat */
+    .chat-container {
+      border:1px solid var(--border); border-radius:var(--radius-lg);
+      background:var(--bg-card); display:flex; flex-direction:column; height:400px;
+    }
+    .chat-messages { flex:1; overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:12px; }
+    .chat-msg { max-width:85%; padding:10px 14px; border-radius:12px; font-size:0.82rem; line-height:1.5; }
+    .chat-msg.user { align-self:flex-end; background:var(--navy); color:#fff; border-bottom-right-radius:4px; }
+    .chat-msg.bot { align-self:flex-start; background:var(--border-light); color:var(--text-primary); border-bottom-left-radius:4px; }
+    .chat-input-wrap { border-top:1px solid var(--border); padding:12px; display:flex; gap:8px; }
+    .chat-input {
+      flex:1; padding:10px 14px; border-radius:8px; border:1px solid var(--border);
+      font-family:'Inter',sans-serif; font-size:0.82rem; background:var(--bg-primary); color:var(--text-primary); outline:none;
+    }
+    .chat-input:focus { border-color:var(--navy-light); }
+    .chat-suggestions { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; }
+    .chat-suggestion {
+      font-size:0.7rem; padding:6px 12px; border-radius:100px;
+      background:rgba(0,59,122,0.06); color:var(--navy); cursor:pointer;
+      border:none; font-family:'Inter',sans-serif; transition:all var(--transition);
+    }
+    .chat-suggestion:hover { background:rgba(0,59,122,0.12); }
+
+    /* Tabs */
+    .tabs { display:flex; gap:4px; border-bottom:2px solid var(--border); margin-bottom:16px; overflow-x:auto; }
+    .tab {
+      padding:8px 16px; font-size:0.78rem; font-weight:600; cursor:pointer;
+      border:none; background:none; color:var(--text-muted); font-family:'Inter',sans-serif;
+      border-bottom:2px solid transparent; margin-bottom:-2px; white-space:nowrap; transition:all var(--transition);
+    }
+    .tab.active { color:var(--navy); border-bottom-color:var(--navy); }
+    [data-theme="dark"] .tab.active { color:#4DA3FF; border-bottom-color:#4DA3FF; }
+
+    /* Chart containers */
+    .chart-wrap { position:relative; width:100%; }
+    .chart-wrap-lg { height:350px; }
+    .chart-wrap-md { height:250px; }
+    .chart-wrap-sm { height:180px; }
+
+    /* AI Summary */
+    .ai-summary {
+      background:linear-gradient(135deg, rgba(0,59,122,0.03), rgba(0,168,107,0.03));
+      border:1px solid rgba(0,59,122,0.1); border-radius:var(--radius-lg); padding:24px;
+    }
+    .ai-summary-header { display:flex; align-items:center; gap:10px; margin-bottom:16px; }
+    .ai-badge {
+      background:linear-gradient(135deg, var(--navy), var(--navy-light));
+      color:#fff; font-size:0.7rem; font-weight:700; padding:4px 10px; border-radius:6px;
+      letter-spacing:0.04em;
+    }
+    .ai-content { font-size:0.85rem; line-height:1.7; color:var(--text-secondary); }
+    .ai-content strong { color:var(--text-primary); }
+
+    /* Hero */
+    .hero-mi {
+      background:linear-gradient(135deg, var(--navy), #001f42);
+      color:#fff; border-radius:var(--radius-lg); padding:40px;
+      position:relative; overflow:hidden; margin-bottom:24px;
+    }
+    .hero-mi::before {
+      content:''; position:absolute; inset:0;
+      background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-mi-content { position:relative; z-index:1; }
+    .hero-mi h1 { color:#fff; font-size:2rem; margin-bottom:8px; }
+    .hero-mi p { color:rgba(255,255,255,0.7); font-size:0.95rem; max-width:700px; line-height:1.6; }
+    .hero-mi-meta { display:flex; gap:20px; margin-top:16px; font-size:0.78rem; color:rgba(255,255,255,0.6); }
+
+    /* Responsive */
+    @media (max-width:1200px) { .grid-6{grid-template-columns:repeat(3,1fr)} .grid-8{grid-template-columns:repeat(2,1fr)} }
+    @media (max-width:900px) {
+      .sidebar { transform:translateX(-100%); }
+      .sidebar.open { transform:translateX(0); }
+      .main { margin-left:0; }
+      .grid-2,.grid-3,.grid-4,.grid-5,.grid-6 { grid-template-columns:repeat(2,1fr); }
+      .grid-8 { grid-template-columns:repeat(2,1fr); }
+      .heatmap-grid { grid-template-columns:repeat(2,1fr); }
+      .mobile-menu-btn { display:flex !important; }
+    }
+    @media (max-width:600px) {
+      .grid-2,.grid-3,.grid-4,.grid-5,.grid-6,.grid-8 { grid-template-columns:1fr; }
+      .heatmap-grid { grid-template-columns:1fr; }
+      .hero-mi { padding:24px; }
+      .hero-mi h1 { font-size:1.4rem; }
+    }
+    .mobile-menu-btn {
+      display:none; position:fixed; top:10px; left:10px; z-index:200;
+      width:36px; height:36px; border-radius:8px; background:var(--navy); color:#fff;
+      align-items:center; justify-content:center; border:none; cursor:pointer; font-size:1.2rem;
+    }
+    .sidebar-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.4); z-index:99; }
+    .sidebar-overlay.open { display:block; }
+  </style>
+</head>
+<body>
+  <button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+  <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="sidebar-brand-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="3" y1="9" x2="21" y2="9"/></svg>
+      </div>
+      <div class="sidebar-brand-text">Bank Sumut<span>Market Intelligence</span></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section">Overview</div>
+      <a href="#overview" class="sidebar-link active">📊 Dashboard</a>
+      <a href="#summary" class="sidebar-link">🤖 AI Summary</a>
+      <div class="sidebar-section">Markets</div>
+      <a href="#fx" class="sidebar-link">💱 FX Analysis</a>
+      <a href="#bonds" class="sidebar-link">📈 Bond Market</a>
+      <a href="#moneymarket" class="sidebar-link">🏦 Money Market</a>
+      <a href="#commodities" class="sidebar-link">⛽ Commodities</a>
+      <a href="#equities" class="sidebar-link">📉 Equities</a>
+      <div class="sidebar-section">Economics</div>
+      <a href="#macro" class="sidebar-link">🌐 Macroeconomic</a>
+      <a href="#calendar" class="sidebar-link">📅 Economic Calendar</a>
+      <div class="sidebar-section">Analysis</div>
+      <a href="#ai-analysis" class="sidebar-link">🧠 AI Analysis</a>
+      <a href="#risk" class="sidebar-link">⚠️ Risk Dashboard</a>
+      <a href="#charts" class="sidebar-link">📊 Interactive Charts</a>
+      <div class="sidebar-section">Resources</div>
+      <a href="#research" class="sidebar-link">📚 Research Center</a>
+      <a href="#chat" class="sidebar-link">💬 AI Chat Assistant</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <button class="theme-toggle" onclick="toggleTheme()">
+        <span id="themeIcon">🌙</span> <span id="themeLabel">Dark Mode</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main">
+    <!-- Topbar -->
+    <div class="topbar">
+      <div class="topbar-breadcrumb">Treasury / <span>Market Intelligence</span></div>
+      <div class="topbar-right">
+        <span class="topbar-time"><span class="live-dot"></span> Live</span>
+        <span id="clockDisplay" class="mono"></span>
+        <span>WIB</span>
+      </div>
+    </div>
+
+    <!-- Ticker -->
+    <div class="ticker-wrap">
+      <div class="ticker" id="ticker"></div>
+    </div>
+
+    <div class="content">
+      <!-- Hero -->
+      <section class="hero-mi" id="overview">
+        <div class="hero-mi-content">
+          <h1>Financial Market Intelligence</h1>
+          <p>Real-time market insights, macroeconomic analysis, liquidity indicators, foreign exchange, bond markets, commodities, and economic outlook to support strategic treasury decisions at Bank Sumut.</p>
+          <div class="hero-mi-meta">
+            <span id="todayDate"></span>
+            <span>•</span>
+            <span>Last Update: <span id="lastUpdate"></span></span>
+            <span>•</span>
+            <span>Data Sources: BI, Fed, IMF, BIS, Bloomberg, Trading Economics</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ LIVE MARKET DASHBOARD ============ -->
+      <section class="section-block">
+        <div class="section-header">
+          <div><h2 class="section-title">Live Market Dashboard</h2><p class="section-subtitle">Key market rates and indicators — updated in real-time</p></div>
+          <div class="section-actions">
+            <button class="btn btn-sm btn-outline" onclick="refreshAllData()">↻ Refresh</button>
+          </div>
+        </div>
+        <div class="tabs">
+          <button class="tab active" onclick="switchMarketTab('fx')">FX Rates</button>
+          <button class="tab" onclick="switchMarketTab('rates')">Interest Rates</button>
+          <button class="tab" onclick="switchMarketTab('bonds')">Bonds</button>
+          <button class="tab" onclick="switchMarketTab('commodities')">Commodities</button>
+          <button class="tab" onclick="switchMarketTab('equities')">Equities</button>
+        </div>
+        <div class="grid-market" id="marketCards"></div>
+      </section>
+
+      <!-- ============ AI MARKET SUMMARY ============ -->
+      <section class="section-block" id="summary">
+        <div class="section-header"><h2 class="section-title">🤖 AI-Powered Market Summary</h2></div>
+        <div class="ai-summary" id="aiSummary">
+          <div class="ai-summary-header">
+            <span class="ai-badge">TREASURY AI</span>
+            <span style="font-size:0.75rem;color:var(--text-muted);" id="aiSummaryDate"></span>
+          </div>
+          <div class="ai-content" id="aiSummaryContent"></div>
+        </div>
+      </section>
+
+      <!-- ============ FOREIGN EXCHANGE ============ -->
+      <section class="section-block" id="fx">
+        <div class="section-header">
+          <div><h2 class="section-title">💱 Foreign Exchange Analysis</h2><p class="section-subtitle">Major currency pairs with technical indicators</p></div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header"><span class="card-title">USD/IDR — Spot Rate</span><span class="badge badge-green">LIVE</span></div>
+            <div class="chart-wrap chart-wrap-md"><canvas id="chartUSDIDR"></canvas></div>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px;font-size:0.72rem;">
+              <div><strong>S:</strong> <span style="color:var(--green)">15,320</span></div>
+              <div><strong>R:</strong> <span style="color:var(--red)">15,480</span></div>
+              <div><strong>MA50:</strong> 15,385</div>
+              <div><strong>RSI:</strong> 52.3</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><span class="card-title">Major Currency Pairs</span></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Pair</th><th>Rate</th><th>1D%</th><th>1W%</th><th>1M%</th><th>Signal</th></tr></thead>
+                <tbody id="fxTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ BOND MARKET ============ -->
+      <section class="section-block" id="bonds">
+        <div class="section-header"><div><h2 class="section-title">📈 Bond Market</h2></div></div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header"><span class="card-title">Indonesia Government Bond Yield Curve</span></div>
+            <div class="chart-wrap chart-wrap-md"><canvas id="chartYieldCurve"></canvas></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><span class="card-title">Bond Market Summary</span></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Instrument</th><th>Yield</th><th>Δ bp</th><th>Duration</th></tr></thead>
+                <tbody id="bondTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ MONEY MARKET ============ -->
+      <section class="section-block" id="moneymarket">
+        <div class="section-header"><div><h2 class="section-title">🏦 Money Market</h2></div></div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header"><span class="card-title">Interbank & Policy Rates</span></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Rate</th><th>Current</th><th>Previous</th><th>Δ bps</th></tr></thead>
+                <tbody id="moneyTable"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><span class="card-title">Liquidity Indicators</span></div>
+            <div class="chart-wrap chart-wrap-md"><canvas id="chartLiquidity"></canvas></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ MACROECONOMIC ============ -->
+      <section class="section-block" id="macro">
+        <div class="section-header"><div><h2 class="section-title">🌐 Macroeconomic Dashboard</h2></div></div>
+        <div class="grid-3" id="macroCards"></div>
+      </section>
+
+      <!-- ============ ECONOMIC CALENDAR ============ -->
+      <section class="section-block" id="calendar">
+        <div class="section-header">
+          <div><h2 class="section-title">📅 Economic Calendar</h2></div>
+          <div class="section-actions">
+            <button class="btn btn-sm btn-outline activeFilter" onclick="filterCalendar('all')">All</button>
+            <button class="btn btn-sm btn-outline" onclick="filterCalendar('high')">High Impact</button>
+            <button class="btn btn-sm btn-outline" onclick="filterCalendar('today')">Today</button>
+            <button class="btn btn-sm btn-outline" onclick="filterCalendar('week')">This Week</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Date</th><th>Event</th><th>Country</th><th>Impact</th><th>Previous</th><th>Forecast</th></tr></thead>
+              <tbody id="calendarTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ COMMODITIES ============ -->
+      <section class="section-block" id="commodities">
+        <div class="section-header"><div><h2 class="section-title">⛽ Commodity Dashboard</h2></div></div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header"><span class="card-title">Key Commodity Prices</span></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Commodity</th><th>Price</th><th>1D%</th><th>1W%</th><th>1M%</th></tr></thead>
+                <tbody id="commodityTable"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><span class="card-title">Commodity Trend</span></div>
+            <div class="chart-wrap chart-wrap-md"><canvas id="chartCommodities"></canvas></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ EQUITIES ============ -->
+      <section class="section-block" id="equities">
+        <div class="section-header"><div><h2 class="section-title">📉 Global Equity Indices</h2></div></div>
+        <div class="grid-3" id="equityCards"></div>
+      </section>
+
+      <!-- ============ AI TREASURY ANALYSIS ============ -->
+      <section class="section-block" id="ai-analysis">
+        <div class="section-header"><div><h2 class="section-title">🧠 AI Treasury Strategic Analysis</h2></div></div>
+        <div class="card">
+          <div class="ai-summary-header"><span class="ai-badge">DAILY ANALYSIS</span> <span style="font-size:0.75rem;color:var(--text-muted);" id="aiAnalysisDate"></span></div>
+          <div class="grid-2" style="margin-top:16px;">
+            <div id="aiAnalysisContent"></div>
+            <div class="card" style="background:rgba(0,168,107,0.03);">
+              <div class="card-title" style="margin-bottom:12px;">🎯 Treasury Recommendations</div>
+              <div id="aiRecommendations" style="font-size:0.82rem;line-height:1.6;color:var(--text-secondary);"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ RISK DASHBOARD ============ -->
+      <section class="section-block" id="risk">
+        <div class="section-header"><div><h2 class="section-title">⚠️ Risk Dashboard</h2></div></div>
+        <div class="heatmap-grid" id="riskHeatmap"></div>
+      </section>
+
+      <!-- ============ INTERACTIVE CHARTS ============ -->
+      <section class="section-block" id="charts">
+        <div class="section-header">
+          <div><h2 class="section-title">📊 Interactive Charts</h2></div>
+          <div class="section-actions">
+            <button class="btn btn-sm btn-outline" onclick="changeChartPeriod('1M')">1M</button>
+            <button class="btn btn-sm btn-outline" onclick="changeChartPeriod('3M')">3M</button>
+            <button class="btn btn-sm btn-outline activeFilter" onclick="changeChartPeriod('1Y')">1Y</button>
+            <button class="btn btn-sm btn-outline" onclick="changeChartPeriod('5Y')">5Y</button>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header"><span class="card-title">USD/IDR Historical</span></div>
+            <div class="chart-wrap chart-wrap-lg"><canvas id="chartInteractive"></canvas></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><span class="card-title">Comparative Analysis</span></div>
+            <div class="chart-wrap chart-wrap-lg"><canvas id="chartCompare"></canvas></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ RESEARCH CENTER ============ -->
+      <section class="section-block" id="research">
+        <div class="section-header"><div><h2 class="section-title">📚 Research Center</h2></div></div>
+        <div class="grid-3" id="researchCards"></div>
+      </section>
+
+      <!-- ============ AI CHAT ============ -->
+      <section class="section-block" id="chat">
+        <div class="section-header"><div><h2 class="section-title">💬 AI Market Assistant</h2><p class="section-subtitle">Ask questions about financial markets, treasury strategy, and economic outlook</p></div></div>
+        <div class="card">
+          <div class="chat-container">
+            <div class="chat-suggestions" style="padding:12px 16px 0;">
+              <button class="chat-suggestion" onclick="askSuggestion(this)">Why is USD/IDR strengthening today?</button>
+              <button class="chat-suggestion" onclick="askSuggestion(this)">What is today's bond outlook?</button>
+              <button class="chat-suggestion" onclick="askSuggestion(this)">How will BI Rate affect liquidity?</button>
+              <button class="chat-suggestion" onclick="askSuggestion(this)">Summarize today's market</button>
+              <button class="chat-suggestion" onclick="askSuggestion(this)">What is the inflation outlook?</button>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+              <div class="chat-msg bot">👋 Welcome to Bank Sumut Treasury AI Assistant. I can help you with market analysis, FX rates, bond markets, economic outlook, and treasury strategy. Ask me anything!</div>
+            </div>
+            <div class="chat-input-wrap">
+              <input type="text" class="chat-input" id="chatInput" placeholder="Ask about markets, rates, strategy..." onkeypress="if(event.key==='Enter')sendMessage()">
+              <button class="btn btn-primary btn-sm" onclick="sendMessage()">Send</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ FOOTER ============ -->
+      <footer style="margin-top:40px;padding:24px 0;border-top:1px solid var(--border);font-size:0.72rem;color:var(--text-muted);line-height:1.8;">
+        <div class="grid-3">
+          <div>
+            <strong style="color:var(--text-primary);">Bank Sumut Treasury Division</strong>
+            <p>Market Intelligence Portal — providing reliable, timely, and actionable market intelligence for strategic treasury decisions.</p>
+          </div>
+          <div>
+            <strong style="color:var(--text-primary);">Primary Data Sources</strong>
+            <p>Bank Indonesia • Federal Reserve • ECB • IMF • BIS • World Bank • OECD • Trading Economics • Bloomberg • Reuters • FRED • IDX • OJK • BPS • DJPPR</p>
+          </div>
+          <div>
+            <strong style="color:var(--text-primary);">Disclaimer</strong>
+            <p>This market intelligence is for informational purposes only. It does not constitute investment advice. Data is sourced from official institutions but may not be real-time. Please verify before trading decisions. <a href="#">Full Disclaimer</a></p>
+          </div>
+        </div>
+        <div style="text-align:center;margin-top:20px;">&copy; 2026 PT Bank Pembangunan Daerah Sumatera Utara. Licensed and supervised by OJK.</div>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    // ============ DATA STORE ============
+    const marketData = {
+      fx: [
+        { sym:'USD/IDR', price:'15,350', chg:'-0.32', chgW:'-1.15', chgM:'-2.80', up:true, src:'Reuters' },
+        { sym:'EUR/IDR', price:'16,580', chg:'+0.18', chgW:'+0.45', chgM:'-1.20', up:false, src:'Reuters' },
+        { sym:'JPY/IDR', price:'102.50', chg:'-0.45', chgW:'-0.80', chgM:'-3.10', up:true, src:'Reuters' },
+        { sym:'SGD/IDR', price:'11,420', chg:'+0.05', chgW:'-0.30', chgM:'-1.50', up:false, src:'Reuters' },
+        { sym:'CNY/IDR', price:'2,115', chg:'-0.12', chgW:'-0.55', chgM:'-1.80', up:true, src:'Reuters' },
+        { sym:'EUR/USD', price:'1.0810', chg:'+0.22', chgW:'+0.65', chgM:'+1.15', up:false, src:'Reuters' },
+        { sym:'USD/JPY', price:'149.80', chg:'+0.15', chgW:'-0.40', chgM:'-1.25', up:false, src:'Reuters' },
+        { sym:'GBP/USD', price:'1.2650', chg:'-0.08', chgW:'+0.30', chgM:'+0.85', up:true, src:'Reuters' },
+        { sym:'AUD/USD', price:'0.6620', chg:'+0.35', chgW:'+0.80', chgM:'+1.50', up:false, src:'Reuters' },
+        { sym:'USD/CNY', price:'7.2450', chg:'+0.05', chgW:'+0.20', chgM:'+0.55', up:false, src:'PBOC' },
+      ],
+      rates: [
+        { sym:'BI Rate', price:'5.75%', chg:'0', chgW:'0', chgM:'0', up:true, src:'Bank Indonesia' },
+        { sym:'Fed Funds', price:'5.25-5.50%', chg:'0', chgW:'0', chgM:'0', up:true, src:'Federal Reserve' },
+        { sym:'ECB Rate', price:'4.50%', chg:'0', chgW:'0', chgM:'0', up:true, src:'ECB' },
+        { sym:'BoJ Rate', price:'0.25%', chg:'0', chgW:'0', chgM:'+0.15', up:false, src:'BoJ' },
+        { sym:'SRBI 6M', price:'6.35%', chg:'-0.05', chgW:'-0.10', chgM:'-0.20', up:true, src:'BI' },
+        { sym:'JIBOR O/N', price:'5.85%', chg:'0', chgW:'-0.02', chgM:'-0.05', up:true, src:'BI' },
+        { sym:'SOFR', price:'5.33%', chg:'0', chgW:'0', chgM:'0', up:true, src:'FRB NY' },
+        { sym:'SIBOR 3M', price:'3.85%', chg:'0', chgW:'0', chgM:'0', up:true, src:'ABS' },
+      ],
+      bonds: [
+        { sym:'SUN 1Y', price:'6.10%', chg:'-2', chgW:'-5', chgM:'-15', up:true },
+        { sym:'SUN 5Y', price:'6.55%', chg:'-3', chgW:'-8', chgM:'-20', up:true },
+        { sym:'SUN 10Y', price:'6.85%', chg:'-2', chgW:'-6', chgM:'-18', up:true },
+        { sym:'SUN 15Y', price:'7.10%', chg:'-1', chgW:'-4', chgM:'-12', up:true },
+        { sym:'SUN 20Y', price:'7.25%', chg:'-1', chgW:'-3', chgM:'-10', up:true },
+        { sym:'UST 2Y', price:'4.45%', chg:'+1', chgW:'+3', chgM:'+8', up:false },
+        { sym:'UST 10Y', price:'4.20%', chg:'+2', chgW:'+5', chgM:'+12', up:false },
+        { sym:'UST 30Y', price:'4.55%', chg:'+1', chgW:'+4', chgM:'+10', up:false },
+        { sym:'SBSN 5Y', price:'6.60%', chg:'-2', chgW:'-7', chgM:'-18', up:true },
+        { sym:'SRBI 12M', price:'6.40%', chg:'-3', chgW:'-8', chgM:'-22', up:true },
+      ],
+      commodities: [
+        { sym:'Brent Oil', price:'$82.50', chg:'+1.2', chgW:'+3.5', chgM:'+5.8', up:false, unit:'/bbl' },
+        { sym:'WTI Oil', price:'$78.30', chg:'+0.9', chgW:'+3.2', chgM:'+5.5', up:false, unit:'/bbl' },
+        { sym:'Gold', price:'$2,350', chg:'-0.3', chgW:'+1.8', chgM:'+4.2', up:true, unit:'/oz' },
+        { sym:'Copper', price:'$9,850', chg:'+0.8', chgW:'+2.5', chgM:'+6.0', up:false, unit:'/mt' },
+        { sym:'Nickel', price:'$17,200', chg:'-1.5', chgW:'-3.2', chgM:'-5.5', up:true, unit:'/mt' },
+        { sym:'Coal (Newcastle)', price:'$138.50', chg:'+0.5', chgW:'+1.2', chgM:'+3.8', up:false, unit:'/mt' },
+        { sym:'CPO', price:'MYR 3,950', chg:'+1.8', chgW:'+2.5', chgM:'+5.0', up:false, unit:'/mt' },
+        { sym:'Natural Gas', price:'$2.85', chg:'-2.1', chgW:'-4.5', chgM:'-8.2', up:true, unit:'/MMBtu' },
+        { sym:'Silver', price:'$28.50', chg:'+0.5', chgW:'+2.2', chgM:'+5.5', up:false, unit:'/oz' },
+        { sym:'Coffee', price:'$2.15', chg:'+1.5', chgW:'+3.8', chgM:'+7.2', up:false, unit:'/lb' },
+        { sym:'Rubber', price:'$1.65', chg:'-0.3', chgW:'+1.0', chgM:'+2.5', up:true, unit:'/kg' },
+      ],
+      equities: [
+        { sym:'IHSG', price:'7,350', chg:'+0.45', chgW:'+1.20', chgM:'+3.50', up:false, src:'IDX' },
+        { sym:'Nikkei 225', price:'38,500', chg:'+0.80', chgW:'+2.10', chgM:'+4.50', up:false, src:'JPX' },
+        { sym:'Hang Seng', price:'18,200', chg:'-0.30', chgW:'+1.50', chgM:'-1.20', up:true, src:'HKEX' },
+        { sym:'Shanghai', price:'3,150', chg:'+0.25', chgW:'+0.80', chgM:'+1.50', up:false, src:'SSE' },
+        { sym:'S&P 500', price:'5,480', chg:'+0.35', chgW:'+1.10', chgM:'+3.80', up:false, src:'NYSE' },
+        { sym:'NASDAQ', price:'19,200', chg:'+0.55', chgW:'+1.80', chgM:'+5.20', up:false, src:'NASDAQ' },
+        { sym:'Dow Jones', price:'42,800', chg:'+0.20', chgW:'+0.90', chgM:'+2.80', up:false, src:'NYSE' },
+        { sym:'STOXX 600', price:'518', chg:'+0.40', chgW:'+1.30', chgM:'+2.50', up:false, src:'STOXX' },
+        { sym:'FTSE 100', price:'8,250', chg:'+0.15', chgW:'+0.70', chgM:'+1.80', up:false, src:'LSE' },
+      ],
+    };
+
+    // ============ CLOCK ============
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('clockDisplay').textContent = now.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+      document.getElementById('todayDate').textContent = now.toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+      document.getElementById('lastUpdate').textContent = now.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}) + ' WIB';
+      document.getElementById('aiSummaryDate').textContent = now.toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+      document.getElementById('aiAnalysisDate').textContent = now.toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+    }
+    updateClock(); setInterval(updateClock, 1000);
+
+    // ============ TICKER ============
+    function buildTicker() {
+      const ticker = document.getElementById('ticker');
+      const items = [
+        ...marketData.fx.slice(0,6).map(d=>({...d,label:d.sym,val:d.price,chg:d.chg,up:d.up})),
+        {sym:'BI Rate',price:'5.75%',chg:'0',up:true,label:'BI Rate'},
+        {sym:'IHSG',price:'7,350',chg:'+0.45',up:false,label:'IHSG'},
+        {sym:'Gold',price:'$2,350',chg:'-0.3',up:true,label:'Gold'},
+        {sym:'Brent',price:'$82.50',chg:'+1.2',up:false,label:'Brent Oil'},
+        {sym:'SUN 10Y',price:'6.85%',chg:'-2bp',up:true,label:'SUN 10Y'},
+        {sym:'UST 10Y',price:'4.20%',chg:'+2bp',up:false,label:'UST 10Y'},
+        {sym:'CPO',price:'MYR 3,950',chg:'+1.8',up:false,label:'CPO'},
+        {sym:'S&P500',price:'5,480',chg:'+0.35',up:false,label:'S&P 500'},
+      ];
+      const doubled = [...items,...items];
+      ticker.innerHTML = doubled.map(d=>`<span class="ticker-item ${d.up?'up':'down'}"><strong>${d.label||d.sym}</strong> ${d.val||d.price} <span>${d.chg}%</span></span>`).join('');
+    }
+    buildTicker();
+
+    // ============ MARKET CARDS ============
+    let currentMarketTab = 'fx';
+    function renderMarketCards() {
+      const container = document.getElementById('marketCards');
+      const data = marketData[currentMarketTab];
+      if (!data) return;
+      container.innerHTML = data.map((d,i)=>
+        `<div class="mkt-card">
+          <div class="mkt-card-header">
+            <span class="mkt-card-symbol">${d.sym}</span>
+            ${d.src?`<span style="font-size:0.6rem;color:var(--text-muted);">${d.src}</span>`:''}
+          </div>
+          <div class="mkt-card-price">${d.price||d.val}</div>
+          <div style="display:flex;gap:12px;align-items:center;">
+            <span class="mkt-card-change ${d.up?'up':'down'}">${d.chg}%</span>
+            <span style="font-size:0.65rem;color:var(--text-muted);">1D</span>
+            <span style="font-size:0.65rem;color:var(--text-muted);">1W: ${d.chgW}%</span>
+            <span style="font-size:0.65rem;color:var(--text-muted);">1M: ${d.chgM}%</span>
+          </div>
+          <div class="mkt-card-spark"><canvas id="spark${i}"></canvas></div>
+        </div>`
+      ).join('');
+      // Render mini sparklines
+      setTimeout(()=>{
+        data.forEach((d,i)=>{
+          const canvas = document.getElementById('spark'+i);
+          if(!canvas) return;
+          const values = Array.from({length:20},()=>Math.random()*20+(d.up?10:0));
+          new Chart(canvas,{type:'line',data:{labels:values,datasets:[{data:values,borderColor:d.up?'#00A86B':'#E74C3C',borderWidth:1.5,pointRadius:0,tension:0.4,fill:true,backgroundColor:d.up?'rgba(0,168,107,0.08)':'rgba(231,76,60,0.08)'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{enabled:false}},scales:{x:{display:false},y:{display:false}}}});
+        });
+      },100);
+    }
+    function switchMarketTab(tab) {
+      currentMarketTab = tab;
+      document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+      event.target.classList.add('active');
+      renderMarketCards();
+    }
+    renderMarketCards();
+
+    // ============ AI SUMMARY ============
+    function generateAISummary() {
+      const content = `
+        <p><strong>🌏 Global Markets:</strong> Asian markets traded mixed today as investors digested the latest Fed minutes indicating a patient stance on rate cuts. US Treasury yields edged higher with the 10Y at 4.20%, while the dollar index (DXY) held steady at 104.2. European markets opened slightly positive, supported by improving PMI data.</p>
+        <p style="margin-top:12px;"><strong>🇮🇩 Domestic Markets:</strong> The rupiah strengthened to IDR 15,350 per USD, supported by continued foreign inflows into the government bond market and BI's proactive stabilization measures. The IHSG gained 0.45% to 7,350 led by banking and commodity sectors. BI Rate remains at 5.75% with the next meeting scheduled for July 16-17, 2026.</p>
+        <p style="margin-top:12px;"><strong>💰 Money Market & Liquidity:</strong> Banking liquidity remains ample with daily excess liquidity averaging IDR 120 trillion. Interbank overnight rate (JIBOR O/N) stable at 5.85%. SRBI 6-month yield declined 5bps to 6.35% reflecting strong demand. LDR at 84.2%, well within the 78-92% regulatory range.</p>
+        <p style="margin-top:12px;"><strong>📈 Bond Market:</strong> Government bond yields continued their downward trend with SUN 10Y at 6.85% (-2bps). Foreign ownership of government bonds increased to IDR 850 trillion (14.8% of outstanding). The yield curve remains positively sloped. Expect continued decline in yields as BI signals potential rate cuts in H2 2026.</p>
+        <p style="margin-top:12px;"><strong>🛢️ Commodities:</strong> Brent crude oil rose 1.2% to $82.50/bbl on supply concerns. CPO prices surged 1.8% to MYR 3,950/mt on strong export demand. Gold slightly declined to $2,350/oz. Coal prices stable at $138.50/mt. Nickel continued its downtrend at $17,200/mt.</p>
+        <p style="margin-top:12px;"><strong>⚠️ Key Risks:</strong> Geopolitical tensions (Middle East), global inflation persistence, Fed rate cut timing uncertainty, commodity price volatility, and China economic slowdown.</p>
+        <p style="margin-top:12px;"><strong>🎯 Strategic Implication:</strong> We recommend maintaining a neutral to slightly long duration bias in the bond portfolio, actively managing FX exposure with hedging strategies, and increasing allocation to government securities. Monitor BI signals closely for rate cut opportunities.</p>
+      `;
+      document.getElementById('aiSummaryContent').innerHTML = content;
+    }
+    generateAISummary();
+
+    // ============ FX TABLE ============
+    function renderFXTable() {
+      document.getElementById('fxTable').innerHTML = marketData.fx.map(d=>`
+        <tr>
+          <td><strong>${d.sym}</strong></td>
+          <td class="mono">${d.price}</td>
+          <td class="${d.chg.startsWith('-')?'up':'down'}" style="font-weight:600;">${d.chg}%</td>
+          <td>${d.chgW}%</td><td>${d.chgM}%</td>
+          <td><span class="badge ${d.chg.startsWith('-')?'badge-green':'badge-red'}">${d.chg.startsWith('-')?'▲ Strong':'▼ Weak'}</span></td>
+        </tr>
+      `).join('');
+    }
+    renderFXTable();
+
+    // ============ BOND TABLE ============
+    function renderBondTable() {
+      document.getElementById('bondTable').innerHTML = marketData.bonds.map(d=>`
+        <tr>
+          <td><strong>${d.sym}</strong></td>
+          <td class="mono">${d.price||d.val}</td>
+          <td style="font-weight:600;color:${d.up?'var(--green)':'var(--red)'};">${d.up?'▼':'▲'} ${Math.abs(d.chg)} bp</td>
+          <td class="mono">${(parseFloat(d.price)*1.5).toFixed(1)}y</td>
+        </tr>
+      `).join('');
+    }
+    renderBondTable();
+
+    // ============ MONEY MARKET TABLE ============
+    document.getElementById('moneyTable').innerHTML = [
+      {rate:'BI 7-Day Reverse Repo', curr:'5.75%', prev:'5.75%', chg:'0'},
+      {rate:'JIBOR O/N', curr:'5.85%', prev:'5.87%', chg:'-2'},
+      {rate:'JIBOR 1W', curr:'5.90%', prev:'5.93%', chg:'-3'},
+      {rate:'JIBOR 1M', curr:'5.95%', prev:'5.98%', chg:'-3'},
+      {rate:'SRBI 6M', curr:'6.35%', prev:'6.40%', chg:'-5'},
+      {rate:'SRBI 12M', curr:'6.40%', prev:'6.48%', chg:'-8'},
+      {rate:'Fed Funds', curr:'5.33%', prev:'5.33%', chg:'0'},
+      {rate:'SOFR', curr:'5.33%', prev:'5.33%', chg:'0'},
+      {rate:'Repo Rate', curr:'5.50%', prev:'5.60%', chg:'-10'},
+      {rate:'Deposit Facility', curr:'5.25%', prev:'5.25%', chg:'0'},
+    ].map(d=>`<tr><td><strong>${d.rate}</strong></td><td class="mono">${d.curr}</td><td class="mono">${d.prev}</td><td style="font-weight:600;color:${d.chg<0?'var(--green)':d.chg>0?'var(--red)':'var(--text-muted)'};">${d.chg<0?'▼':d.chg>0?'▲':'—'} ${Math.abs(d.chg)} bps</td></tr>`).join('');
+
+    // ============ MACRO CARDS ============
+    const macroIndicators = [
+      {label:'GDP Growth', val:'5.2%', chg:'+0.1', trend:'up', desc:'YoY Q2 2026', src:'BPS'},
+      {label:'Inflation (CPI)', val:'2.8%', chg:'-0.2', trend:'up', desc:'YoY Jun 2026', src:'BPS'},
+      {label:'Core Inflation', val:'2.4%', chg:'-0.1', trend:'up', desc:'YoY Jun 2026', src:'BPS'},
+      {label:'Foreign Reserves', val:'$142B', chg:'+3.2', trend:'up', desc:'Jun 2026', src:'BI'},
+      {label:'Trade Balance', val:'+$4.5B', chg:'+0.8', trend:'up', desc:'May 2026', src:'BPS'},
+      {label:'Current Account', val:'-0.5% GDP', chg:'+0.2', trend:'up', desc:'Q1 2026', src:'BI'},
+      {label:'PMI Manufacturing', val:'51.2', chg:'+0.8', trend:'up', desc:'Jun 2026', src:'S&P Global'},
+      {label:'Fiscal Deficit', val:'-2.2% GDP', chg:'+0.1', trend:'up', desc:'2026F', src:'MoF'},
+      {label:'Consumer Conf.', val:'125.8', chg:'+2.1', trend:'up', desc:'Jun 2026', src:'BI'},
+    ];
+    document.getElementById('macroCards').innerHTML = macroIndicators.map(d=>`
+      <div class="mkt-card">
+        <div class="mkt-card-header"><span class="mkt-card-symbol">${d.label}</span><span style="font-size:0.6rem;color:var(--text-muted);">${d.src}</span></div>
+        <div class="mkt-card-price">${d.val}</div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="mkt-card-change ${d.trend==='up'?'up':'down'}">${d.chg}${d.chg.includes('%')?'':'%'}</span>
+          <span style="font-size:0.68rem;color:var(--text-muted);">${d.desc}</span>
+        </div>
+      </div>
+    `).join('');
+
+    // ============ COMMODITIES TABLE ============
+    document.getElementById('commodityTable').innerHTML = marketData.commodities.map(d=>`
+      <tr>
+        <td><strong>${d.sym}</strong></td>
+        <td class="mono">${d.price}</td>
+        <td style="font-weight:600;color:${d.up?'var(--green)':'var(--red)'};">${d.chg}%</td>
+        <td>${d.chgW}%</td><td>${d.chgM}%</td>
+      </tr>
+    `).join('');
+
+    // ============ EQUITY CARDS ============
+    document.getElementById('equityCards').innerHTML = marketData.equities.map(d=>`
+      <div class="mkt-card">
+        <div class="mkt-card-header"><span class="mkt-card-symbol">${d.sym}</span><span style="font-size:0.6rem;color:var(--text-muted);">${d.src}</span></div>
+        <div class="mkt-card-price">${d.price}</div>
+        <div style="display:flex;gap:12px;align-items:center;">
+          <span class="mkt-card-change ${d.up?'up':'down'}">${d.chg}%</span>
+          <span style="font-size:0.68rem;color:var(--text-muted);">1W: ${d.chgW}%</span>
+          <span style="font-size:0.68rem;color:var(--text-muted);">1M: ${d.chgM}%</span>
+        </div>
+      </div>
+    `).join('');
+
+    // ============ AI ANALYSIS ============
+    document.getElementById('aiAnalysisContent').innerHTML = `
+      <div style="display:flex;flex-direction:column;gap:12px;font-size:0.82rem;line-height:1.7;color:var(--text-secondary);">
+        <p><strong>📊 Market Drivers:</strong> Global risk-on sentiment supported by improving PMI data and expectations of Fed rate cuts in September 2026. Domestic currency supported by strong trade surplus and foreign portfolio inflows exceeding USD 3.2 billion YTD. Commodity prices providing additional export revenue support.</p>
+        <p><strong>💹 Interest Rate Outlook:</strong> BI expected to hold rate at 5.75% in July meeting, with potential 25bps cut in Q4 2026 as inflation continues to moderate. The Fed is expected to begin cutting rates in September 2026 with two 25bps cuts by year-end, providing room for BI to ease.</p>
+        <p><strong>💱 Currency Outlook:</strong> USD/IDR forecast to trade in 15,200-15,600 range in Q3 2026. Rupiah supported by improving current account (-0.5% GDP), strong reserves ($142B, 6.2 months imports), and carry trade attractiveness with 1.55% real rate differential.</p>
+        <p><strong>📈 Bond Strategy:</strong> Maintain overweight duration position (modified duration 3.8-4.2 years). Focus on 5-10 year SUN with yields at 6.55-6.85%. Corporate bonds offer 50-150bps spread pickup. SRBI attractive at 6.35-6.40% for short-term placement.</p>
+        <p><strong>⚠️ Risk Assessment:</strong> Overall risk level: MODERATE. Key risks: Fed hawkish surprise (30% probability), geopolitical escalation (20%), commodity price reversal (25%), China slowdown spillover (25%). Maintain adequate liquidity buffer of 15-20% above LCR requirement.</p>
+      </div>
+    `;
+    document.getElementById('aiRecommendations').innerHTML = `
+      <p style="margin-bottom:8px;">✓ <strong>FX:</strong> Hedge 60% of USD exposure via forwards; maintain 40% open for tactical trading at 15,200-15,600 range.</p>
+      <p style="margin-bottom:8px;">✓ <strong>Bonds:</strong> Increase SUN 5-10Y allocation by 5%; reduce SRBI from 35% to 30% of portfolio.</p>
+      <p style="margin-bottom:8px;">✓ <strong>ALCO:</strong> Recommend maintaining LDR at 82-85% range; NIM forecast 5.2-5.4% for FY2026.</p>
+      <p style="margin-bottom:8px;">✓ <strong>Liquidity:</strong> Maintain LCR at 120% minimum; NSFR at 110% minimum.</p>
+      <p style="margin-bottom:8px;">✓ <strong>Investment:</strong> Prefer government bonds over corporate for next 3 months; ladder maturities evenly.</p>
+    `;
+
+    // ============ RISK HEATMAP ============
+    const risks = [
+      {name:'Liquidity Risk',level:'Low',color:'var(--green)',score:15},
+      {name:'Interest Rate Risk',level:'Moderate',color:'var(--amber)',score:45},
+      {name:'FX Risk',level:'Moderate',color:'var(--amber)',score:50},
+      {name:'Credit Spread Risk',level:'Low',color:'var(--green)',score:22},
+      {name:'Market Volatility',level:'Moderate',color:'var(--amber)',score:40},
+      {name:'Commodity Risk',level:'Elevated',color:'#e67e22',score:62},
+      {name:'Geopolitical Risk',level:'Elevated',color:'#e67e22',score:68},
+      {name:'Inflation Risk',level:'Low-Moderate',color:'var(--amber)',score:35},
+      {name:'Regulatory Risk',level:'Low',color:'var(--green)',score:18},
+    ];
+    document.getElementById('riskHeatmap').innerHTML = risks.map(r=>`
+      <div class="heatmap-cell" style="background:${r.color}15;border-color:${r.color}30;">
+        <div style="font-weight:600;font-size:0.85rem;margin-bottom:4px;">${r.name}</div>
+        <div style="font-size:1.2rem;font-weight:700;color:${r.color};">${r.level}</div>
+        <div style="font-size:0.7rem;color:var(--text-muted);margin-top:4px;">Score: ${r.score}/100</div>
+      </div>
+    `).join('');
+
+    // ============ ECONOMIC CALENDAR ============
+    const calendarEvents = [
+      {date:'2 Jul 2026',event:'Indonesia CPI (YoY)',country:'ID',impact:'high',prev:'2.9%',fc:'2.8%'},
+      {date:'3 Jul 2026',event:'FOMC Minutes Release',country:'US',impact:'high',prev:'-',fc:'-'},
+      {date:'5 Jul 2026',event:'US Non-Farm Payrolls',country:'US',impact:'high',prev:'272K',fc:'190K'},
+      {date:'8 Jul 2026',event:'Indonesia Consumer Confidence',country:'ID',impact:'medium',prev:'123.7',fc:'125.5'},
+      {date:'10 Jul 2026',event:'US CPI (YoY)',country:'US',impact:'high',prev:'3.3%',fc:'3.2%'},
+      {date:'15 Jul 2026',event:'Indonesia Trade Balance',country:'ID',impact:'medium',prev:'+$3.9B',fc:'+$4.2B'},
+      {date:'16 Jul 2026',event:'BI Board of Governors Meeting',country:'ID',impact:'high',prev:'5.75%',fc:'5.75%'},
+      {date:'22 Jul 2026',event:'ECB Monetary Policy Meeting',country:'EU',impact:'high',prev:'4.50%',fc:'4.25%'},
+      {date:'24 Jul 2026',event:'Indonesia Bond Auction',country:'ID',impact:'medium',prev:'-',fc:'IDR 20T'},
+      {date:'28 Jul 2026',event:'Fed FOMC Decision',country:'US',impact:'high',prev:'5.25-5.50%',fc:'5.25-5.50%'},
+      {date:'30 Jul 2026',event:'Bank of Japan Meeting',country:'JP',impact:'high',prev:'0.25%',fc:'0.25%'},
+      {date:'5 Aug 2026',event:'Indonesia GDP Q2 2026',country:'ID',impact:'high',prev:'5.1%',fc:'5.2%'},
+    ];
+    let calendarFilter = 'all';
+    function renderCalendar() {
+      let events = calendarEvents;
+      if (calendarFilter === 'high') events = events.filter(e=>e.impact==='high');
+      else if (calendarFilter === 'today') events = events.filter(e=>e.date.startsWith('2 Jul'));
+      else if (calendarFilter === 'week') events = events.slice(0,6);
+      document.getElementById('calendarTable').innerHTML = events.map(e=>`
+        <tr>
+          <td><strong>${e.date}</strong></td>
+          <td>${e.event}</td>
+          <td><span class="badge badge-blue">${e.country}</span></td>
+          <td><span class="badge ${e.impact==='high'?'badge-red':'badge-amber'}">${e.impact.toUpperCase()}</span></td>
+          <td class="mono">${e.prev}</td>
+          <td class="mono">${e.fc}</td>
+        </tr>
+      `).join('');
+    }
+    function filterCalendar(filter) {
+      calendarFilter = filter;
+      document.querySelectorAll('.activeFilter').forEach(b=>b.classList.remove('activeFilter'));
+      event.target.classList.add('activeFilter');
+      renderCalendar();
+    }
+    renderCalendar();
+
+    // ============ RESEARCH CENTER ============
+    document.getElementById('researchCards').innerHTML = [
+      {title:'Daily Market Review',desc:'Comprehensive daily review of FX, bonds, money markets, and commodities with key levels and trading ranges.',cat:'Daily'},
+      {title:'Weekly Market Outlook',desc:'Weekly outlook covering key themes, economic data preview, central bank watch, and positioning analysis.',cat:'Weekly'},
+      {title:'Monthly Economic Outlook',desc:'Monthly macroeconomic analysis with GDP, inflation, trade, and monetary policy forecasts.',cat:'Monthly'},
+      {title:'Treasury Strategy Report',desc:'Strategic treasury recommendations covering asset allocation, duration management, and FX hedging.',cat:'Strategy'},
+      {title:'FX Strategy Update',desc:'Currency outlook with technical analysis, fundamental drivers, and hedging recommendations.',cat:'Strategy'},
+      {title:'Bond Market Strategy',desc:'Fixed income strategy with yield curve analysis, sector allocation, and duration recommendations.',cat:'Strategy'},
+    ].map(r=>`
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+          <span class="badge badge-green">${r.cat}</span>
+        </div>
+        <h4 style="font-size:0.95rem;margin-bottom:8px;">${r.title}</h4>
+        <p style="font-size:0.8rem;color:var(--text-secondary);margin-bottom:16px;">${r.desc}</p>
+        <button class="btn btn-sm btn-outline">📥 Download PDF</button>
+      </div>
+    `).join('');
+
+    // ============ CHARTS ============
+    function createLineChart(id, labels, data, color, fill=true) {
+      const ctx = document.getElementById(id);
+      if (!ctx) return null;
+      return new Chart(ctx, {
+        type:'line',
+        data:{labels,datasets:[{data,borderColor:color,backgroundColor:fill?color+'15':'transparent',borderWidth:2,pointRadius:0,pointHoverRadius:4,tension:0.3,fill}]},
+        options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false}},scales:{x:{grid:{display:false},ticks:{font:{size:10},color:'#888'}},y:{grid:{color:'rgba(0,0,0,0.05)'},ticks:{font:{size:10},color:'#888'}}}}
+      });
+    }
+
+    // USD/IDR Chart
+    const dates = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    createLineChart('chartUSDIDR', dates, [15600,15520,15480,15550,15400,15380,15350,15420,15360,15300,15280,15350], '#003B7A');
+    createLineChart('chartYieldCurve', ['1Y','2Y','3Y','5Y','7Y','10Y','15Y','20Y'], [6.10,6.25,6.40,6.55,6.70,6.85,7.10,7.25], '#00A86B');
+    createLineChart('chartLiquidity', ['Q1','Q2','Q3','Q4'], [110,125,118,132], '#C9A227');
+    createLineChart('chartCommodities', ['Jan','Mar','May','Jul'], [80,78,82,80], '#E67E22');
+    createLineChart('chartInteractive', dates, [15700,15500,15400,15600,15350,15280,15150,15300,15200,15150,15080,15200], '#003B7A');
+    createLineChart('chartCompare', dates, [15700,15500,15350,15280,15150,15200,15100,15050,14950,14880,14800,14950], '#00A86B');
+
+    // ============ CHAT ============
+    const chatResponses = {
+      'why is usd/idr strengthening':'USD/IDR is strengthening (rupiah appreciating) today primarily due to: (1) Strong foreign capital inflows into Indonesian government bonds (SUN) totaling IDR 2.3T in the last session; (2) Indonesia\'s trade surplus of $4.5B in May 2026 exceeding expectations; (3) BI\'s proactive FX intervention selling USD in the spot and DNDF markets; (4) Improving risk sentiment as Fed signals potential September rate cut. Support at 15,200, resistance at 15,480.',
+      'what is today\'s bond outlook':'Today\'s bond market outlook is POSITIVE. SUN yields are declining across the curve with 10Y at 6.85% (-2bps). Key drivers: (1) Expectation of BI rate cut in Q4 2026; (2) Low inflation at 2.8% creating room for easing; (3) Strong foreign demand with ownership reaching 14.8% of outstanding; (4) SRBI 6M yield declining to 6.35% reflecting ample liquidity. Recommendation: Maintain overweight duration 3.8-4.2 years with focus on 5-10Y tenors. The next bond auction on July 24 targets IDR 20T.',
+      'how will bi rate affect liquidity':'BI Rate at 5.75% directly impacts banking liquidity through multiple channels: (1) The 7-Day Reverse Repo Rate sets the floor for interbank rates; (2) Current JIBOR O/N at 5.85% is 10bps above BI rate, indicating normal liquidity conditions; (3) SRBI absorbs excess liquidity (currently IDR 450T outstanding) while providing attractive yields at 6.35-6.40%; (4) If BI cuts rates by 25bps in Q4, expect reduction in interbank rates, lower SRBI yields, increased loan demand, and potential LDR increase from current 84.2%. ALCO recommendation: prepare for rate cut scenario with 3-6 month forward funding strategy to lock in current rate levels.',
+      'summarize today\'s market':'📊 MARKET SUMMARY — July 2, 2026. FX: USD/IDR at 15,350 (▼0.32%), supported by inflows and trade surplus. RATES: BI Rate 5.75%, Fed 5.25-5.50%. BONDS: SUN 10Y 6.85% (▼2bp), UST 10Y 4.20% (▲2bp). EQUITIES: IHSG ▲0.45% at 7,350; S&P500 ▲0.35%. COMMODITIES: Brent ▲1.2% to $82.50; Gold ▼0.3% to $2,350; CPO ▲1.8% to MYR 3,950. LIQUIDITY: Ample at IDR 120T excess. RISK LEVEL: MODERATE. Key watch: US NFP (Jul 5), BI meeting (Jul 16-17), Fed decision (Jul 28).',
+      'what is the inflation outlook':'Indonesia CPI inflation is at 2.8% YoY (Jun 2026), well within BI\'s target range of 2.5%±1%. Outlook: (1) Core inflation at 2.4% indicating limited demand-pull pressure; (2) Food prices stable with adequate supply management; (3) Administered prices remain controlled with no major energy subsidy adjustments planned; (4) Rupiah stability helping contain imported inflation. Forecast: CPI expected to remain at 2.5-3.0% range through H2 2026, providing room for BI to consider a 25bps rate cut in Q4 2026. Key risks: El Niño impact on food prices, global energy price spikes.',
+    };
+
+    function sendMessage() {
+      const input = document.getElementById('chatInput');
+      const msg = input.value.trim();
+      if (!msg) return;
+      const messages = document.getElementById('chatMessages');
+      messages.innerHTML += `<div class="chat-msg user">${msg}</div>`;
+      input.value = '';
+      const key = msg.toLowerCase();
+      let reply = 'I apologize, but I don\'t have specific information on that topic. I can help with FX analysis, bond markets, interest rates, economic outlook, liquidity, commodities, and treasury strategy. Please try rephrasing your question or ask about specific markets, rates, or economic indicators.';
+      for (const [k,v] of Object.entries(chatResponses)) {
+        if (key.includes(k) || k.includes(key)) { reply = v; break; }
+        if (key.includes('bond') && k.includes('bond')) { reply = v; break; }
+        if (key.includes('rate') && k.includes('rate')) { reply = v; break; }
+      }
+      setTimeout(() => {
+        messages.innerHTML += `<div class="chat-msg bot">${reply}</div>`;
+        messages.scrollTop = messages.scrollHeight;
+      }, 600);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    function askSuggestion(el) {
+      document.getElementById('chatInput').value = el.textContent;
+      sendMessage();
+    }
+
+    // ============ THEME ============
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      document.getElementById('themeIcon').textContent = isDark ? '🌙' : '☀️';
+      document.getElementById('themeLabel').textContent = isDark ? 'Dark Mode' : 'Light Mode';
+      localStorage.setItem('mi-theme', isDark ? 'light' : 'dark');
+    }
+    const savedTheme = localStorage.getItem('mi-theme');
+    if (savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme','dark');
+      document.getElementById('themeIcon').textContent = '☀️';
+      document.getElementById('themeLabel').textContent = 'Light Mode';
+    }
+
+    // ============ SIDEBAR ============
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('open');
+      document.querySelector('.sidebar-overlay').classList.toggle('open');
+    }
+    document.querySelectorAll('.sidebar-link').forEach(link=>{
+      link.addEventListener('click',function(){
+        document.querySelectorAll('.sidebar-link').forEach(l=>l.classList.remove('active'));
+        this.classList.add('active');
+        if (window.innerWidth <= 900) toggleSidebar();
+      });
+    });
+
+    // ============ CHART PERIOD ============
+    function changeChartPeriod(period) {
+      document.querySelectorAll('#charts .btn-outline').forEach(b=>b.classList.remove('activeFilter'));
+      event.target.classList.add('activeFilter');
+      const dataMap = {
+        '1M': [15250,15280,15300,15250,15220,15200,15180,15150,15120,15080,15050,15080],
+        '3M': [14700,14900,15100,15000,15200,15300,15200,15400,15300,15200,15100,15050],
+        '1Y': [15700,15500,15400,15600,15350,15280,15350,15300,15200,15150,15080,15200],
+        '5Y': [14500,14200,14800,15500,15700,15200,15000,14700,15000,15100,14900,15050],
+      };
+      const chart = Chart.getChart('chartInteractive');
+      if (chart) {
+        chart.data.datasets[0].data = dataMap[period];
+        chart.update();
+      }
+    }
+  </script>
+</body>
+</html>
